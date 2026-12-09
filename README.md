@@ -11,7 +11,7 @@ O portfólio serve como vitrine técnica demonstrando resultados tangíveis em p
 ## Projetos Principais em Destaque
 
 1. **Cofre Estoque Inteligente:**
-   - Solução desenvolvida para o Hackathon Connect 7.0 integrando hardware de cofre refrigerado de medicamentos de alto custo com modelos de previsão estatística de consumo (suavização exponencial e média móvel por menor MAPE), ponto de pedido com 95% de nível de serviço, reposição FEFO e assistente conversacional de IA.
+   - Solução desenvolvida para o Hackathon Connect 7.0 integrando hardware de cofre refrigerado de medicamentos de alto custo com modelos de previsão estatística de consumo (suavização exponencial e média móvel por menor MAPE), ponto de pedido com 95% de nível de serviço, controle de lotes por FEFO, detecção de anomalias por z-score e assistente de IA. Terceiro lugar na Trilha Einsan Tech do hackathon; os dados do protótipo são simulados.
    - Aplicação em produção: [cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app](https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/)
 
 2. **Vendas + IA (FinAgent):**
