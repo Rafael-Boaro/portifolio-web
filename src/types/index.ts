@@ -24,6 +24,7 @@ export type ProjectCategory =
   | "Dados & IA"
   | "IA & Automação"
   | "Dados & Dashboards"
+  | "Full-stack"
   | "Front-end"
   | "Segurança";
 
