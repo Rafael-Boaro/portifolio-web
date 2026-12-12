@@ -1,111 +1,132 @@
-# Portfólio Profissional — Rafael Paolielo Boaro
+# Portfólio Profissional - Rafael Paolielo Boaro
 
-Interface web moderna e responsiva desenvolvida para centralizar a apresentação de projetos, competências e métricas técnicas nas áreas de Engenharia de Dados, Inteligência Artificial Aplicada e Desenvolvimento de Software.
+Aplicação web responsiva em React, TypeScript e Tailwind CSS que centraliza a apresentação de projetos, experiência, formação e habilidades técnicas nas áreas de Engenharia de Dados, Inteligência Artificial Aplicada e Desenvolvimento de Software.
 
-## Visão Geral
+**Site publicado:** [portifolio-web-kohl-seven.vercel.app](https://portifolio-web-kohl-seven.vercel.app/)
 
-Esta aplicação front-end foi construída sob os mais rigorosos padrões da engenharia de software contemporânea, combinando tipagem estrita com TypeScript, arquitetura atômica de componentes, animações performáticas via Framer Motion e estilização utilitária com Tailwind CSS.
+## Contexto e Problema
 
-O portfólio serve como vitrine técnica demonstrando resultados tangíveis em pipelines analíticos, modelagem relacional avançada, previsão de demanda e sistemas multiagentes.
+Perfis de GitHub e currículos em PDF dispersam projetos de naturezas diferentes (pipelines de dados, modelos de ML, sistemas em produção e protótipos front-end), dificultando para recrutadores técnicos entender rapidamente os resultados práticos, links de demonstração e competências comprovadas.
 
-## Projetos Principais em Destaque
+Este projeto reúne o portfólio em uma interface navegável, com catálogo filtrável, destaque dos projetos principais e contato rápido em um único endereço.
 
-1. **Cofre Estoque Inteligente:**
-   - Solução desenvolvida para o Hackathon Connect 7.0 integrando hardware de cofre refrigerado de medicamentos de alto custo com modelos de previsão estatística de consumo (suavização exponencial e média móvel por menor MAPE), ponto de pedido com 95% de nível de serviço, controle de lotes por FEFO, detecção de anomalias por z-score e assistente de IA. Terceiro lugar na Trilha Einsan Tech do hackathon; os dados do protótipo são simulados.
-   - Aplicação em produção: [cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app](https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/)
+## Solução Proposta
 
-2. **Vendas + IA (FinAgent):**
-   - Aplicação analítica construída no Santander Bootcamp 2026 (DIO), combinando pipeline de ETL tolerante a falhas e variações de encodings/moedas com dashboard interativo de vendas e um agente financeiro autônomo com function calling determinística e streaming em tempo real.
-   - Aplicação em produção: [vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app](https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/)
+Single Page Application construída em React com separação entre camada de dados estáticos (`src/data/portfolioData.ts`), tipos TypeScript (`src/types/index.ts`), hooks reutilizáveis e componentes modulares divididos em `sections/` e `ui/`.
 
-3. **CS50 SQL (Harvard University):**
-   - Resoluções completas de desafios avançados e projeto final de banco de dados do curso da Universidade de Harvard. Foco em modelagem relacional ER, normalização (1NF a 3NF), views virtuais, triggers de integridade e otimização de performance via índices B-Tree e analise de custo com `EXPLAIN QUERY PLAN`.
-   - Demonstração em vídeo: [Assista no YouTube](https://youtu.be/h5ZNNmf-OzM)
+```text
+src/data/portfolioData.ts (projetos, experiência, formação, stack)
+  -> App.tsx (orquestração de seções + scrollspy)
+  -> sections/ (Nav, Hero, BootPanel, Featured, AllProjects, Experience, Education, Skills, Footer)
+  -> ui/ (Badge, Section, Stat, CopyEmailButton, BackToTop, SocialIcon)
+```
 
-4. **Agentes Inteligentes de Suporte & Performance:**
-   - Ecossistema declarativo de agentes autônomos de IA voltados a governança estrita de repositórios Git, engenharia de software front-end, arquitetura de sistemas e mentoria técnica de alta performance.
+## Problemas Resolvidos e Desafios Técnicos
 
-## Tecnologias e Ferramentas
-
-| Domínio | Ferramenta / Biblioteca | Finalidade |
+| Problema ou Desafio | Solução Adotada | Resultado / Benefício |
 |---|---|---|
-| Biblioteca Base | React 19 | Interface declarativa baseada em hooks |
-| Linguagem | TypeScript 7 (Strict Mode) | Tipagem estrita de props, dados e retornos |
-| Bundler & Servidor | Vite 8 | Build rápido e HMR instantâneo |
-| Estilização | Tailwind CSS v4 | Estilização utilitária e responsividade mobile-first |
+| Conteúdo misturado com marcação dificultando atualizações de projetos | Isolamento integral de projetos, textos e links em `src/data/portfolioData.ts` com contratos em `src/types/index.ts` | Novos projetos são adicionados editando apenas a camada de dados |
+| Indicação da seção ativa durante a rolagem sem listeners pesados | Hook `useScrollSpy` baseado em `IntersectionObserver` | Navegação responsiva com menor custo de processamento |
+| Animações intrusivas para usuários sensíveis a movimento | Uso de Framer Motion e hook `useCountUp` respeitando `prefers-reduced-motion` | Experiência acessível sem perder fluidez visual |
+| Componentes extensos e difíceis de manter | Separação em componentes `.tsx` atômicos abaixo de 150 linhas em `sections/` e `ui/` | Código legível e fácil de evoluir |
+
+## Projetos Principais em Destaque na Interface
+
+1. **Cofre Estoque Inteligente:** previsão de demanda de medicamentos refrigerados de alto custo, controle FEFO, detecção de anomalias por z-score e assistente de IA (3º lugar na Trilha Einsan Tech do Hackathon Connect 7.0; dados simulados). [Demo online](https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/)
+2. **Vendas + IA (FinAgent):** pipeline ETL tolerante a encodings e moedas brasileiras, dashboard interativo e agente financeiro com function calling determinístico (Santander Bootcamp 2026 / DIO). [Demo online](https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/)
+3. **CS50 SQL (Harvard University):** resoluções completas dos conjuntos de exercícios e projeto final ERP em SQLite/MySQL/Python. [Apresentação em vídeo](https://youtu.be/h5ZNNmf-OzM)
+4. **Agentes Inteligentes de Suporte e Performance:** definições declarativas de agentes de IA para governança Git, desenvolvimento front-end, arquitetura de interfaces e mentoria técnica.
+
+## Arquitetura e Tecnologias
+
+| Camada | Tecnologia | Papel na Solução |
+|---|---|---|
+| Interface | React 19 | Componentes funcionais e hooks |
+| Linguagem | TypeScript 7 | Tipagem estrita de props, dados e hooks |
+| Build e Dev Server | Vite 8 | Empacotamento rápido e HMR |
+| Estilização | Tailwind CSS 4, `clsx`, `tailwind-merge` | Estilização utilitária, responsividade e composição segura de classes |
 | Animações | Framer Motion 14 | Transições e microinterações com suporte a `prefers-reduced-motion` |
-| Iconografia | Lucide React | Iconografia consistente e acessível |
-| Linter | Oxlint | Auditoria estática de código e conformidade com React Compiler |
+| Iconografia | Lucide React | Ícones vetoriais leves |
+| Qualidade estática | Oxlint | Verificação estática de código |
 
-## Arquitetura de Componentes
+## Estrutura do Projeto
 
-O código-fonte segue arquitetura modular e atômica, garantindo que nenhum arquivo exceda 150 linhas de código:
+Os componentes React (`.tsx`) mantêm menos de 150 linhas cada; os dados centralizados (`src/data/portfolioData.ts`, 380 linhas) ficam separados da camada visual:
 
-```
+```text
 src/
-|-- components/
-|   |-- sections/
-|   |   |-- AllProjects.tsx     Grade com filtros e catálogo completo de repositórios
-|   |   |-- BootPanel.tsx       Console interativo com simulação de telemetria
-|   |   |-- Education.tsx       Histórico acadêmico e certificações técnicas
-|   |   |-- Experience.tsx      Trajetória profissional em Data Quality para IA
-|   |   |-- Featured.tsx        Cards dos quatro projetos principais
-|   |   |-- Footer.tsx          Rodapé com links de contato e ano dinâmico estável
-|   |   |-- Hero.tsx            Apresentação principal, métricas e chamadas de ação
-|   |   |-- Nav.tsx             Barra de navegação com scrollspy e progresso de leitura
-|   |   `-- Skills.tsx          Mapeamento categorizado de competências
-|   `-- ui/
-|       |-- AmbientGlow.tsx     Efeitos de iluminação ambiente em gradiente
-|       |-- BackToTop.tsx       Botão flutuante de retorno ao topo com animação
-|       |-- Badge.tsx           Pílula visual reutilizável para tags de tecnologia
-|       |-- CopyEmailButton.tsx Ação de cópia rápida com feedback visual
-|       |-- Section.tsx         Contêiner semântico padronizado com SectionHeader
-|       |-- SectionHeader.tsx   Cabeçalho de seção com detalhe geométrico
-|       |-- SocialIcon.tsx      Renderizador de ícones de redes sociais e contato
-|       `-- Stat.tsx            Exibição de métrica com contagem animada
-|-- data/
-|   `-- portfolioData.ts        Isolamento integral de dados, links e textos
-|-- hooks/
-|   |-- useCountUp.ts           Contagem animada de números com suporte a acessibilidade
-|   |-- useScrollSpy.ts         Detecção da seção ativa na tela via IntersectionObserver
-|   `-- useTypewriter.ts        Efeito de digitação com controle por linha e caractere
-|-- types/
-|   `-- index.ts                Declarações de interfaces e tipos TypeScript
-|-- App.tsx                     Ponto de montagem e orquestração do layout
-|-- index.css                   Configuração global de estilos e fontes
-`-- main.tsx                    Inicialização do React com StrictMode
+├── components/
+│   ├── sections/
+│   │   ├── AllProjects.tsx      # Grade com filtros e catálogo de repositórios
+│   │   ├── BootPanel.tsx        # Painel estilo console na seção inicial
+│   │   ├── Education.tsx        # Histórico acadêmico e certificações
+│   │   ├── Experience.tsx       # Experiência profissional em Data Quality para IA
+│   │   ├── Featured.tsx         # Cartões dos quatro projetos em destaque
+│   │   ├── Footer.tsx           # Rodapé com links de contato
+│   │   ├── Hero.tsx             # Apresentação principal, métricas e CTAs
+│   │   ├── Nav.tsx              # Barra de navegação com scrollspy e progresso de leitura
+│   │   └── Skills.tsx           # Competências agrupadas por área
+│   └── ui/
+│       ├── AmbientGlow.tsx      # Efeitos de iluminação de fundo
+│       ├── BackToTop.tsx        # Botão flutuante de retorno ao topo
+│       ├── Badge.tsx            # Tag reutilizável de tecnologia
+│       ├── CopyEmailButton.tsx  # Cópia rápida de e-mail com feedback visual
+│       ├── Section.tsx          # Contêiner semântico de seção
+│       ├── SectionHeader.tsx    # Cabeçalho padronizado de seção
+│       ├── SocialIcon.tsx       # Ícones de redes sociais e contato
+│       └── Stat.tsx             # Exibição de métrica com contagem animada
+├── data/
+│   └── portfolioData.ts         # Dados, links e textos do portfólio (380 linhas)
+├── hooks/
+│   ├── useCountUp.ts            # Contagem animada com suporte a acessibilidade
+│   ├── useScrollSpy.ts          # Detecção da seção ativa via IntersectionObserver
+│   └── useTypewriter.ts         # Efeito de digitação controlado
+├── types/
+│   └── index.ts                 # Interfaces e tipos TypeScript
+├── assets/                      # Arquivos estáticos residuais do template Vite (não importados)
+├── App.css                      # Folha de estilo residual do template Vite (184 linhas, não importada)
+├── App.tsx                      # Composição principal do layout
+├── index.css                    # Configuração global do Tailwind e fontes
+└── main.tsx                     # Inicialização do React com StrictMode
 ```
 
-## Como Executar Localmente
+## Decisões Técnicas e Trade-offs
 
-### Pré-requisitos
+- **Dados em arquivo TypeScript estático em vez de CMS ou API do GitHub:** elimina latência, limites de taxa da API do GitHub e custos de backend, ao custo de exigir edição manual em `src/data/portfolioData.ts` e novo deploy a cada atualização de projeto.
+- **Oxlint para lint:** oferece verificação estática muito rápida em desenvolvimento local, sem a complexidade de múltiplos plugins do ESLint.
 
-- Node.js 20+ ou 22+
-- Gerenciador de pacotes npm (ou pnpm)
+## Instalação e Execução
 
-### Instalação
+Pré-requisitos: Node.js 20+ e npm (ou pnpm).
+
+Linux (Ubuntu / Linux Mint) em Bash ou Windows em PowerShell:
 
 ```bash
 git clone https://github.com/Rafael-Boaro/portifolio-web.git
 cd portifolio-web
 npm install
+npm run dev
 ```
 
-### Comandos Disponíveis
+Outros comandos disponíveis em `package.json`:
 
 ```bash
-# Iniciar servidor de desenvolvimento
-npm run dev
-
-# Executar verificação de linter
-npm run lint
-
-# Compilar para produção
-npm run build
-
-# Visualizar build localmente
-npm run preview
+npm run lint     # Verificação estática com oxlint
+npm run build    # Build de produção em dist/
+npm run preview  # Pré-visualização local do build
 ```
+
+## Configuração
+
+O projeto não utiliza variáveis de ambiente nem credenciais. Todo o conteúdo exibido na página fica em `src/data/portfolioData.ts`.
+
+## Resultados e Limitações Conhecidas
+
+- **Resultados verificados:** aplicação publicada em produção na Vercel em [portifolio-web-kohl-seven.vercel.app](https://portifolio-web-kohl-seven.vercel.app/).
+- **Limitações conhecidas:**
+  - Não há testes automatizados nem métricas de Lighthouse registradas no repositório.
+  - Os projetos e métricas exibidos são atualizados manualmente em `src/data/portfolioData.ts` (não há sincronização automática com a API do GitHub).
+  - Os arquivos `src/App.css`, `src/assets/hero.png`, `src/assets/react.svg` e `src/assets/vite.svg` permanecem no repositório como sobras do template inicial do Vite, sem uso no código atual.
 
 ## Autor
 
@@ -116,4 +137,4 @@ Rafael Paolielo Boaro
 
 ## Licença
 
-Distribuído sob a licença MIT. Consulte o arquivo LICENSE para mais informações.
+Distribuído sob a licença MIT. Consulte [`LICENSE`](./LICENSE) para mais informações.
