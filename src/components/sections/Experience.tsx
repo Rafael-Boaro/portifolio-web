@@ -33,27 +33,27 @@ export const Experience: React.FC = () => {
             <li className="flex items-start gap-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
               <span>
-                Curadoria, validação e governança de Qualidade de Dados para
-                modelos de Visão Computacional voltados ao reconhecimento de
-                produtos no varejo para grandes multinacionais de bens de
-                consumo na América Latina.
+                Curadoria, validação e governança de Data Quality para modelos
+                de Visão Computacional aplicados ao reconhecimento de produtos
+                no varejo para grandes multinacionais de bens de consumo no
+                Brasil e América Latina.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
               <span>
-                Homologação de predições em imagens reais de loja, identificando
-                falsos positivos, falsos negativos e cenários críticos de
-                oclusão, iluminação e variações de embalagem para elevar a
+                Homologação de predições e análise de erros em imagens reais de
+                loja, mapeando falsos positivos, falsos negativos e edge cases
+                de oclusão, iluminação e variações de embalagem para elevar a
                 acurácia em produção.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fuchsia-400" />
               <span>
-                Estruturação de rotinas de QA e bases padronizadas de avaliação,
-                garantindo consistência nos dados de treinamento e
-                rastreabilidade ponta a ponta na evolução dos modelos.
+                Estruturação de rotinas de QA e Golden Evaluation Sets
+                padronizados, garantindo consistência das bases de treinamento e
+                rastreabilidade ponta a ponta.
               </span>
             </li>
           </ul>

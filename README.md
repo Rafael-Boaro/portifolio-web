@@ -32,9 +32,9 @@ src/data/portfolioData.ts (projetos, experiência, formação, stack)
 
 ## Projetos Principais em Destaque na Interface
 
-1. **Hyperspectral Crop Monitoring AI (Competição AI4SDGs 2026):** pipeline modular em Python com Pandas, Parquet, Rasterio e LightGBM para imagens hiperespectrais com validação espacial por blocos, elevando a acurácia de 59,7% para 82,4% e o Macro-F1 para 0,790 em CPU.
-2. **CofreSmart — Previsão de Demanda e Estoque Inteligente:** sistema em Python, Pandas, Statsmodels, SQLite e Pytest com controle FEFO, detecção de anomalias e assistente de IA multimodelo (3º lugar na Trilha Einsan Tech do Hackathon Connect 7.0). [Demo online](https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/)
-3. **Vendas AI — Pipeline ETL e Agente Financeiro:** pipeline ETL tolerante a falhas, dashboard executivo em Streamlit e Plotly e agente financeiro com Function Calling determinístico (Santander Bootcamp 2026 / DIO). [Demo online](https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/)
+1. **Hyperspectral Crop Monitoring AI:** pipeline modular em Python para cubos hiperespectrais com 245 features, validação espacial por blocos 16x16 e LightGBM balanceado, alcançando OA 0,824, Macro-F1 0,790 e Kappa 0,798 em CPU.
+2. **CofreSmart — Previsão de Demanda e Estoque Inteligente:** pipeline em 6 camadas com Média Móvel e Suavização Exponencial, Ponto de Pedido, lotes FEFO, detecção de anomalias e assistente de IA multimodelo — 3º Lugar no Hackathon Connect 7.0. [Demo online](https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/)
+3. **Vendas AI — Pipeline ETL e Agente Financeiro:** pipeline ETL tolerante a falhas com detecção automática de encodings e delimitadores, normalização BRL/USD, relatório de Data Quality e agente financeiro com Function Calling determinístico. [Demo online](https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/)
 4. **CS50 SQL — Harvard University:** resoluções completas dos exercícios e projeto final ERP em SQLite e PostgreSQL com otimização por índices B-Tree. [Apresentação em vídeo](https://youtu.be/h5ZNNmf-OzM)
 
 ## Arquitetura e Tecnologias

@@ -26,11 +26,11 @@ export const Hero: React.FC = () => {
           Engenheiro de Dados Júnior | Dados &amp; IA | Python &amp; SQL
         </p>
         <p className="mt-6 max-w-[58ch] leading-relaxed text-slate-400">
-          Estudante de Análise e Desenvolvimento de Sistemas pela FATEC Mococa e
-          Estagiário de Dados e IA na Stringhini Varejo Inteligente. Atuo com
-          Visão Computacional e Qualidade de Dados sob a abordagem de
-          Data-Centric AI, construindo pipelines ETL em Python e SQL, modelos de
-          Machine Learning e agentes de IA aplicados a negócios.
+          Estudante de ADS e Estagiário de Dados e IA na Stringhini Varejo
+          Inteligente, atuando em Data Quality e Visão Computacional.
+          Experiência prática em pipelines ETL, modelagem SQL com índices
+          B-Tree, Machine Learning, AWS serverless e agentes com Function
+          Calling determinístico.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
