@@ -14,7 +14,7 @@ const fadeUpVariant = {
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -31,7 +31,7 @@ export const Skills: React.FC = () => {
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         variants={staggerContainer}
-        className="grid gap-8 md:grid-cols-3"
+        className="grid gap-8 md:grid-cols-2"
       >
         {skills.map((skillGroup) => (
           <motion.div key={skillGroup.group} variants={fadeUpVariant}>

@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { education, certs } from "../../data/portfolioData";
+import { ExternalLink } from "lucide-react";
+import { education, certs, CERTIFICATIONS_URL } from "../../data/portfolioData";
 import { Section } from "../ui/Section";
 
 const containerVariant = {
@@ -13,7 +14,7 @@ const itemVariant = {
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: "easeOut" },
+    transition: { duration: 0.45, ease: "easeOut" as const },
   },
 };
 
@@ -45,13 +46,38 @@ export const Education: React.FC = () => {
                 <p className="mt-1 text-sm text-slate-400">{item.school}</p>
               </motion.article>
             ))}
+
+            <motion.article
+              variants={itemVariant}
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-colors hover:border-sky-400/50"
+            >
+              <p className="font-mono text-xs text-sky-300">Idiomas</p>
+              <p className="mt-1.5 text-sm text-slate-300">
+                <strong className="font-medium text-slate-100">Inglês:</strong>{" "}
+                Intermediário Técnico{" "}
+                <span className="mx-1.5 text-slate-500">|</span>
+                <strong className="font-medium text-slate-100">Espanhol:</strong>{" "}
+                Intermediário
+              </p>
+            </motion.article>
           </motion.div>
         </div>
 
         <div>
-          <h3 className="mb-4 font-display text-base font-medium text-slate-100">
-            Certificações técnicas
-          </h3>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-display text-base font-medium text-slate-100">
+              Certificações estratégicas
+            </h3>
+            <a
+              href={CERTIFICATIONS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs text-sky-300 transition-colors hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+            >
+              <span>Ver credenciais</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
           <motion.ul
             initial="hidden"
             whileInView="show"

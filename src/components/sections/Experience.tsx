@@ -26,14 +26,37 @@ export const Experience: React.FC = () => {
             </span>
           </div>
           <h3 className="mt-3 font-display text-xl font-semibold text-slate-50 sm:text-2xl">
-            Estagiário em Data Annotation (Qualidade de Dados para IA)
+            Estagiário de Dados e IA
           </h3>
           <p className="mt-1 text-slate-400">Stringhini Varejo Inteligente</p>
-          <p className="mt-4 max-w-[64ch] leading-relaxed text-slate-400">
-            Atuação direta no processo de Data Quality e QA em ambiente produtivo.
-            Auditoria, correção e refinamento de anotações (ground truth) de datasets
-            massivos para o treino e avaliação de algoritmos de Visão Computacional.
-          </p>
+          <ul className="mt-4 max-w-[68ch] space-y-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
+            <li className="flex items-start gap-2.5">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+              <span>
+                Curadoria, validação e governança de Qualidade de Dados para
+                modelos de Visão Computacional voltados ao reconhecimento de
+                produtos no varejo para grandes multinacionais de bens de
+                consumo na América Latina.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
+              <span>
+                Homologação de predições em imagens reais de loja, identificando
+                falsos positivos, falsos negativos e cenários críticos de
+                oclusão, iluminação e variações de embalagem para elevar a
+                acurácia em produção.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fuchsia-400" />
+              <span>
+                Estruturação de rotinas de QA e bases padronizadas de avaliação,
+                garantindo consistência nos dados de treinamento e
+                rastreabilidade ponta a ponta na evolução dos modelos.
+              </span>
+            </li>
+          </ul>
         </div>
       </motion.article>
     </Section>
