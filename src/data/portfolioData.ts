@@ -1,9 +1,8 @@
 import {
   ContactLink,
   SkillGroup,
-  FeaturedProject,
   ProjectCategory,
-  ProjectItem,
+  ProjectCase,
   EducationItem,
   BootLine,
 } from "../types";
@@ -17,7 +16,7 @@ export const SECTION_IDS = [
   "competencias",
   "experiencia",
   "destaques",
-  "repositorios",
+  "cases",
   "formacao",
 ];
 
@@ -42,20 +41,21 @@ export const contacts: ContactLink[] = [
 export const skills: SkillGroup[] = [
   {
     group: "Linguagens & Back-End",
-    items: ["Python", "SQL", "TypeScript/JavaScript", "Bash Scripting"],
+    items: ["Python", "SQL", "TypeScript/JavaScript", "FastAPI", "Bash"],
   },
   {
     group: "Dados & Bancos",
     items: [
       "Pipelines ETL/ELT",
       "Modelagem Relacional",
-      "Otimização de Consultas",
+      "Otimização SQL",
       "Data Quality",
       "Pandas",
       "NumPy",
       "SciPy",
       "PyArrow/Parquet",
       "Rasterio",
+      "SQLite / MySQL",
       "Streamlit",
       "Plotly",
     ],
@@ -71,291 +71,221 @@ export const skills: SkillGroup[] = [
       "PyTorch",
       "TensorFlow",
       "Statsmodels",
-      "APIs de LLMs",
+      "LLMs & RAG",
       "Function Calling determinístico",
       "Prompt Engineering",
     ],
   },
   {
-    group: "Nuvem, DevOps & Segurança",
+    group: "Nuvem, Automação & Engenharia",
     items: [
       "AWS Step Functions",
-      "AWS IAM",
-      "Docker",
-      "Pytest",
       "n8n",
       "Webhooks",
+      "Docker",
+      "Pytest",
       "Git/GitHub",
       "Linux",
-      "Fundamentos de Cibersegurança",
       "React",
       "Tailwind CSS",
     ],
   },
 ];
 
-export const featuredProjects: FeaturedProject[] = [
-  {
-    slug: "hyperspectral-crop-monitoring-ai",
-    title: "Hyperspectral Crop Monitoring AI",
-    tag: "Líder Técnico & Eng. de Dados/IA • AI4SDGs 2026",
-    text: "Pipeline modular em Python para cubos hiperespectrais, gerando 245 features via normalização L2, índices espectrais, PCA e janelas 3x3/5x5. Validação espacial por blocos 16x16 e LightGBM balanceado elevaram o baseline para OA 0,824, Macro-F1 0,790 e Kappa 0,798 em CPU.",
-    stack: ["Python", "PyArrow/Parquet", "Rasterio", "LightGBM", "Scikit-Learn"],
-    href: repoUrl("hyperspectral-crop-monitoring-ai"),
-  },
-  {
-    slug: "cofre-estoque-inteligente",
-    title: "CofreSmart: Previsão de Demanda e Estoque Inteligente",
-    tag: "3º Lugar - Hackathon Connect 7.0 • Líder Técnico",
-    text: "Pipeline em 6 camadas com Média Móvel e Suavização Exponencial, Ponto de Pedido, lotes FEFO e detecção de anomalias. Integra assistente de IA multimodelo ancorado em fatos pré-calculados em Python, com fallback automático e limite de 15 perguntas/sessão, eliminando alucinações numéricas.",
-    stack: ["Python", "Pandas", "Statsmodels", "Streamlit", "Pytest"],
-    href: repoUrl("cofre-estoque-inteligente"),
-    liveUrl: "https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/",
-  },
-  {
-    slug: "vendas-ai",
-    title: "Vendas AI: Pipeline ETL e Agente Financeiro",
-    tag: "Santander Bootcamp 2026 DIO • Engenharia de Dados & IA",
-    text: "Pipeline ETL tolerante a falhas com detecção automática de encodings e delimitadores, normalização BRL/USD, deduplicação e relatório de Data Quality. Agente financeiro com Function Calling determinístico, bloqueando código arbitrário e suportando fallback entre múltiplos provedores de LLMs.",
-    stack: ["Python", "Pandas", "OpenPyXL", "Streamlit", "Plotly", "OpenAI/Anthropic SDK"],
-    href: repoUrl("vendas-ai"),
-    liveUrl: "https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/",
-  },
-  {
-    slug: "harvard-cs50-sql",
-    title: "CS50 SQL — Harvard University",
-    tag: "Harvard University • Modelagem Relacional & SQL",
-    text: "Resolução integral dos desafios e do projeto final de ERP do curso CS50 SQL da Universidade de Harvard, aplicando modelagem relacional, normalização, views, triggers e otimização de consultas com índices B-Tree em SQLite e PostgreSQL.",
-    stack: ["SQL", "PostgreSQL", "SQLite", "Modelagem Relacional", "Índices B-Tree"],
-    href: repoUrl("harvard-cs50-sql"),
-    liveUrl: "https://youtu.be/h5ZNNmf-OzM",
-  },
-];
-
 export const categories: ProjectCategory[] = [
   "Todos",
-  "Dados & IA",
-  "IA & Automação",
-  "Dados & Dashboards",
-  "Full-stack",
-  "Front-end",
-  "Segurança",
+  "Dados & ML",
+  "IA & Agentes",
+  "Automação & Cloud",
+  "Dados & Produtos",
 ];
 
-export const allProjects: ProjectItem[] = [
+export const allProjects: ProjectCase[] = [
   {
     slug: "hyperspectral-crop-monitoring-ai",
-    title: "Hyperspectral Crop Monitoring AI",
-    category: "Dados & IA",
-    text: "Pipeline modular em Python para cubos hiperespectrais com 245 features, validação espacial por blocos 16x16 e LightGBM balanceado, alcançando OA 0,824, Macro-F1 0,790 e Kappa 0,798 em CPU.",
+    title: "Monitoramento Agrícola por Imagens de Satélite",
+    tag: "AI4SDGs 2026 • Líder Técnico (Dados & IA)",
+    category: "Dados & ML",
+    featured: true,
+    problem:
+      "Identificar tipos de plantação em imagens hiperespectrais com centenas de faixas de luz é complexo e gera métricas enganosas quando pixels vizinhos se misturam entre treino e teste.",
+    solution:
+      "Como Líder Técnico e Engenheiro de Dados/IA da equipe Código R, criei um pipeline em Python (Pandas, PyArrow/Parquet, Rasterio, Scikit-Learn e LightGBM) que limpa cubos hiperespectrais e gera 245 variáveis. Apliquei validação por blocos geográficos 16x16 para avaliar o modelo de forma honesta rodando 100% em CPU.",
+    result:
+      "Elevou a acurácia global na base de referência Indian Pines de 59,7% para 82,4% (Macro-F1 de 0,502 para 0,790 e Kappa 0,798), rodando o pipeline completo em 42,5 segundos em CPU.",
     stack: ["Python", "PyArrow/Parquet", "Rasterio", "LightGBM", "Scikit-Learn"],
     href: repoUrl("hyperspectral-crop-monitoring-ai"),
   },
   {
     slug: "cofre-estoque-inteligente",
     title: "CofreSmart: Previsão de Demanda e Estoque Inteligente",
-    category: "Dados & IA",
-    text: "Pipeline em 6 camadas com Média Móvel e Suavização Exponencial, Ponto de Pedido, lotes FEFO, detecção de anomalias e assistente de IA multimodelo. 3º Lugar no Hackathon Connect 7.0.",
-    stack: ["Python", "Pandas", "Statsmodels", "Streamlit", "Pytest"],
+    tag: "3º Lugar Hackathon Connect 7.0 • Líder Técnico",
+    category: "Dados & ML",
+    featured: true,
+    problem:
+      "Cofres refrigerados de medicamentos de alto custo registram cada retirada, mas esses dados ficam parados sem prever demanda, controlar validade nem orientar quando e quanto comprar.",
+    solution:
+      "Como Líder Técnico e desenvolvedor principal, construí um sistema em 6 camadas (Python, Pandas, Statsmodels, Plotly, Streamlit, SQLite e Pytest) com previsão de consumo, ponto de pedido (95% de nível de serviço), controle de validade FEFO e detecção de anomalias. Integrei um assistente de IA ancorado em cálculos prontos em Python para responder ao gestor sem inventar números.",
+    result:
+      "3º lugar na Trilha Einsan Tech no Hackathon Connect 7.0 (14º geral entre 76 participantes, nota média 8,5/10), com 40 testes automatizados e painel ao vivo usando dados simulados no formato do hardware.",
+    stack: ["Python", "Pandas", "Statsmodels", "Streamlit", "SQLite", "Pytest"],
     href: repoUrl("cofre-estoque-inteligente"),
     liveUrl: "https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/",
-  },
-  {
-    slug: "vendas-ai",
-    title: "Vendas AI: Pipeline ETL e Agente Financeiro",
-    category: "Dados & IA",
-    text: "Pipeline ETL tolerante a falhas com detecção automática de encodings e delimitadores, normalização BRL/USD, relatório de Data Quality e agente financeiro com Function Calling determinístico.",
-    stack: ["Python", "Pandas", "OpenPyXL", "Streamlit", "Plotly", "OpenAI/Anthropic SDK"],
-    href: repoUrl("vendas-ai"),
-    liveUrl: "https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/",
-  },
-  {
-    slug: "harvard-cs50-sql",
-    title: "CS50 SQL (Harvard University)",
-    category: "Dados & Dashboards",
-    text: "Modelagem relacional ER, normalização (1NF a 3NF), criação de views, triggers e otimização de consultas complexas através de índices.",
-    stack: ["SQL", "Modelagem ER", "Índices B-Tree", "Otimização"],
-    href: repoUrl("harvard-cs50-sql"),
-    liveUrl: "https://youtu.be/h5ZNNmf-OzM",
-  },
-  {
-    slug: "agentes",
-    title: "Agentes Autônomos de Suporte & Performance",
-    category: "IA & Automação",
-    text: "Configurações declarativas de agentes inteligentes para governança de repositórios, arquitetura front-end e mentoria técnica.",
-    stack: ["Multi-Agent", "Harness AI", "System Design", "Engenharia de Prompts"],
-    href: repoUrl("agentes"),
+    liveLabel: "Ver demo ao vivo",
   },
   {
     slug: "portal-prof-richard",
-    title: "Portal Prof. Richard",
-    category: "Full-stack",
-    text: "Portal educativo em produção: vitrine de livros autorais, acervo de listas de exercícios em PDF e painel administrativo com analytics anônimo (LGPD), SEO técnico e assistente de busca baseado em regras.",
-    stack: ["PHP 8.2", "React", "TypeScript", "MySQL", "Docker"],
+    title: "Portal Prof. Richard: Analytics LGPD e Assistente em Produção",
+    tag: "Em produção • Dados, Analytics & Automação",
+    category: "Dados & Produtos",
+    featured: true,
+    problem:
+      "Um professor precisava reenviar listas de exercícios manualmente por WhatsApp e não tinha visibilidade real de quais livros ou materiais geravam mais interesse e cliques para compra.",
+    solution:
+      "Reestruturei o portal de ponta a ponta (PHP 8.2, React, TypeScript, MySQL com 18 migrações e Docker), criando um painel de analytics próprio sem cookies (LGPD) com funil de interesse e conversão por livro e loja. Também implementei um assistente de busca determinístico ligado ao catálogo do banco, com custo zero de API externa e sem risco de inventar itens ou preços.",
+    result:
+      "Em produção atendendo o Prof. Richard e seus alunos; assistente validado em 57 cenários reais com 98,2% de acerto (56/57), tempo médio de 1,4 ms e 0 itens inventados.",
+    stack: ["MySQL", "Analytics LGPD", "PHP 8.2", "React", "TypeScript", "Docker"],
     href: repoUrl("portal-prof-richard"),
     liveUrl: "https://profrichard.com.br/",
+    liveLabel: "Abrir site em produção",
   },
   {
-    slug: "bootcamp-analise-dados-python",
-    title: "Engenharia de Dados & IA",
-    category: "Dados & IA",
-    text: "Pipeline ETL com regras de negócio, detecção de fraudes com Random Forest e SMOTE (dataset sintético quando não há CSV) e agente com Gemini contextualizado por base de conhecimento privada.",
-    stack: ["Python", "SQLite", "Scikit-Learn", "Gemini API"],
-    href: repoUrl("bootcamp-analise-dados-python"),
+    slug: "vendas-ai",
+    title: "Vendas AI: Limpeza de Planilhas e Analista Financeiro com IA",
+    tag: "Santander Bootcamp 2026 • ETL & Agente de IA",
+    category: "IA & Agentes",
+    featured: true,
+    problem:
+      "Planilhas comerciais chegam com acentos quebrados, separadores variados, moedas misturadas (real e dólar) e duplicatas, atrasando relatórios e gerando risco de erro ao consultar LLMs.",
+    solution:
+      "Desenvolvi a aplicação completa em Python (Pandas, OpenPyXL, Plotly, Streamlit e SDKs OpenAI/Anthropic), automatizando a limpeza de CSV/Excel com relatório de qualidade de dados e painel executivo. Criei o agente financeiro Fin usando funções determinísticas fechadas sobre os cálculos reais, evitando alucinações numéricas e suportando vários provedores de IA.",
+    result:
+      "Aplicação publicada online para demonstração interativa com upload de planilhas reais e duas bases de vendas de exemplo.",
+    stack: ["Python", "Pandas", "Streamlit", "Plotly", "Function Calling"],
+    href: repoUrl("vendas-ai"),
+    liveUrl: "https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/",
+    liveLabel: "Ver demo ao vivo",
+  },
+  {
+    slug: "harvard-cs50-sql",
+    title: "Banco de Dados Relacional de ERP — Harvard CS50 SQL",
+    tag: "Certificado Harvard • Modelagem & SQL",
+    category: "Dados & Produtos",
+    problem:
+      "Bancos de dados mal modelados causam cadastros duplicados, perda de histórico de preços e consultas lentas conforme o volume de pedidos cresce.",
+    solution:
+      "Concluí individualmente os 20 conjuntos práticos do CS50 SQL de Harvard e projetei o banco relacional de um ERP de varejo usando SQLite, MySQL e Python. Estruturei tabelas normalizadas, regras de integridade, visões consolidadas de faturamento e índices para acelerar buscas por cliente e pedido.",
+    result:
+      "100% das 20 entregas aprovadas com certificado oficial da Universidade de Harvard e apresentação em vídeo publicada.",
+    stack: ["SQL", "SQLite", "MySQL", "Modelagem ER", "Índices B-Tree"],
+    href: repoUrl("harvard-cs50-sql"),
+    liveUrl: "https://youtu.be/h5ZNNmf-OzM",
+    liveLabel: "Assistir apresentação",
+  },
+  {
+    slug: "edge-voice-hub",
+    title: "Edge Voice Hub: Assistente de Voz 100% Offline em Hardware",
+    tag: "Em desenvolvimento • Meetup AI Agents Hub #02 (27/01/2027)",
+    category: "IA & Agentes",
+    problem:
+      "Assistentes de voz comuns dependem da nuvem, enviam dados sensíveis de saúde e finanças para terceiros e param de funcionar quando a internet cai.",
+    solution:
+      "Idealizei e documentei um assistente físico de voz offline em ESP32-S3 N16R8 com display TFT IPS 1,3\" ST7789 conectado a servidor local Python (FastAPI, SQLite, Pydantic, Faster-Whisper, Llama 3.2/Ollama e Piper TTS). Defini o contrato JSON, funções determinísticas sem SQL de LLM, guardrail de saúde e modo autônomo com fila offline.",
+    result:
+      "Em preparação para apresentação no Meetup AI Agents Hub Brasil #02 (online, 27/01/2027 às 19h); arquitetura e pinagem publicadas, com placa principal e peças da Shopee recebidas e testes de firmware/PSRAM pendentes.",
+    stack: ["FastAPI", "SQLite", "Ollama", "Faster-Whisper", "ESP32-S3", "MicroPython"],
+    href: repoUrl("edge-voice-hub"),
+  },
+  {
+    slug: "agentes",
+    title: "Ecossistema de 7 Agentes de IA para Automação de Engenharia",
+    tag: "Uso diário real • Multi-Agentes",
+    category: "Automação & Cloud",
+    problem:
+      "Usar IA no dia a dia de engenharia sem regras fixas produz entregas inconsistentes, revisões rasas e risco de alterar arquivos fora do escopo.",
+    solution:
+      "Projetei e mantive 7 agentes declarativos em Markdown/YAML no Google Antigravity, separando especialidades de Dados/Python, Revisão de Código, Governança Git, Full Stack, Front-end, UX e Mentoria. Apliquei menor privilégio de ferramentas para impedir execução indevida de comandos por agentes consultivos.",
+    result:
+      "Em uso diário ativo no ambiente de desenvolvimento para padronizar documentação, revisão técnica e versionamento dos projetos do portfólio.",
+    stack: ["Agentes de IA", "Automação", "Prompt Engineering", "Git/GitHub"],
+    href: repoUrl("agentes"),
+  },
+  {
+    slug: "ml-metricas-avaliacao-mnist",
+    title: "Avaliação Rigorosa de Classificadores e CNN no MNIST",
+    tag: "Machine Learning • Métricas do Zero",
+    category: "Dados & ML",
+    problem:
+      "Avaliar um modelo de Machine Learning apenas pela acurácia geral esconde erros críticos por categoria, como excesso de falsos positivos.",
+    solution:
+      "Implementei individualmente em Python (TensorFlow/Keras, NumPy, Pandas e Seaborn) as cinco principais métricas de classificação do zero, sem delegar a bibliotecas prontas. Treinei uma rede neural convolucional (CNN) no MNIST e analisei o desempenho por dígito com matriz de confusão visual.",
+    result:
+      "99,10% de acurácia de validação após 5 épocas, F-Score mínimo de 0,9848 entre os 10 dígitos e diagnóstico detalhado dos falsos positivos por classe.",
+    stack: ["Python", "TensorFlow/Keras", "NumPy", "Pandas", "Seaborn"],
+    href: repoUrl("ml-metricas-avaliacao-mnist"),
   },
   {
     slug: "classificacao-digitos-mnist-pytorch",
-    title: "Classificação de Dígitos (MNIST)",
-    category: "Dados & IA",
-    text: "Rede neural MLP em PyTorch treinada do zero para reconhecimento de dígitos manuscritos, com 95,57% de acurácia em teste.",
-    stack: ["PyTorch", "Deep Learning", "NumPy"],
+    title: "Classificador de Dígitos Manuscritos em PyTorch",
+    tag: "Deep Learning • Treino em CPU",
+    category: "Dados & ML",
+    problem:
+      "Automatizar a leitura de dígitos manuscritos exige dominar todo o ciclo de treinamento de redes neurais sem depender de abstrações caixa-preta.",
+    solution:
+      "Construí e treinei individualmente uma rede neural MLP do zero em Python com PyTorch, Torchvision, NumPy e Matplotlib sobre 60.000 imagens do MNIST. Implementei carregamento por lotes, retropropagação, controle de memória na inferência e acompanhamento da queda de erro por época.",
+    result:
+      "95,57% de acurácia em 10.000 imagens de teste (9.557 acertos), com perda caindo de 1,1980 para 0,1501 em 2,38 minutos de treino em CPU.",
+    stack: ["Python", "PyTorch", "Torchvision", "NumPy"],
     href: repoUrl("classificacao-digitos-mnist-pytorch"),
   },
   {
-    slug: "binarizacao-imagem-opencv",
-    title: "Binarização de Imagens com OpenCV",
-    category: "Dados & IA",
-    text: "Pipeline de visão computacional com conversão para escala de cinza, suavização gaussiana e limiarização direta e invertida, gerando mosaico comparativo 2x2 e guia de calibração do limiar por iluminação.",
-    stack: ["Python", "OpenCV", "NumPy"],
-    href: repoUrl("binarizacao-imagem-opencv"),
-  },
-  {
-    slug: "Fundamentos-de-IA-Generativa-RAG-e-Engenharia-de-Prompts",
-    title: "Fundamentos de RAG e Prompt Engineering",
-    category: "IA & Automação",
-    text: "Estudo aplicado da arquitetura RAG com NotebookLM, mitigação de alucinações e design de prompts corporativos.",
-    stack: ["RAG", "NotebookLM", "Prompt Engineering"],
-    href: repoUrl("Fundamentos-de-IA-Generativa-RAG-e-Engenharia-de-Prompts"),
+    slug: "bootcamp-analise-dados-python",
+    title: "Trilha de ETL, Detecção de Anomalias e Assistente com Gemini",
+    tag: "Bootcamp Afya/DIO • Dados & ML",
+    category: "Dados & ML",
+    problem:
+      "Pipelines iniciais de dados sofrem com cargas duplicadas, detecção de fraudes enviesada por classes muito desbalanceadas e respostas genéricas de LLMs sem contexto.",
+    solution:
+      "Desenvolvi quatro módulos progressivos em Python (SQLite, Pandas, Scikit-Learn, SMOTE e Google Gemini), indo de carga ETL idempotente até detecção de anomalias com Random Forest. Apliquei balanceamento SMOTE apenas nos dados de treino (10.000 amostras sintéticas, 2% de anomalias) para evitar vazamento e conectei um assistente ancorado em regras fixas.",
+    result:
+      "Quatro scripts funcionais entregues no bootcamp com relatório visual gerado no módulo ETL e validação didática em base sintética balanceada.",
+    stack: ["Python", "SQLite", "Pandas", "Scikit-Learn", "SMOTE", "Gemini API"],
+    href: repoUrl("bootcamp-analise-dados-python"),
   },
   {
     slug: "DIO-step-functions",
-    title: "Assistente de Delivery com AWS Step Functions",
-    category: "IA & Automação",
-    text: "Máquina de estados em ASL que orquestra o ciclo de pedidos de delivery: validação condicional de endereço e itens, estados de falha customizados, processamento paralelo de preparo e notificação e conclusão da entrega.",
-    stack: ["AWS Step Functions", "Amazon States Language", "Arquitetura Serverless"],
+    title: "Orquestração Serverless de Pedidos com AWS Step Functions",
+    tag: "AWS • Automação Serverless",
+    category: "Automação & Cloud",
+    problem:
+      "Concentrar validações, tratamento de falhas, preparo e notificações de um pedido em um único código dificulta auditoria e atrasa tarefas independentes.",
+    solution:
+      "Modelei individualmente uma máquina de estados declarativa em AWS Step Functions usando Amazon States Language (JSON) para um desafio prático da DIO. Estruturei desvios imediatos de falha para endereço inválido ou item indisponível e execução simultânea do preparo e da notificação ao cliente.",
+    result:
+      "Workflow serverless validado nos 3 cenários operacionais (entrega concluída, endereço inválido e item indisponível) com estados simulados no console da AWS.",
+    stack: ["AWS Step Functions", "ASL (JSON)", "Serverless"],
     href: repoUrl("DIO-step-functions"),
   },
   {
-    slug: "landing-pages-ia-experimento",
-    title: "Landing Pages Geradas por IA",
-    category: "IA & Automação",
-    text: "Geração de 17 landing pages completas a partir de fichas reais do Google Maps utilizando prompt fixo estruturado.",
-    stack: ["Prompt Engineering", "GEO/SEO", "HTML/CSS/JS"],
-    href: repoUrl("landing-pages-ia-experimento"),
-  },
-  {
-    slug: "Extraindo-Insights-do-Feedback-de-Clientes-Banc-rios",
-    title: "Insights de Feedback de Clientes Bancários",
-    category: "IA & Automação",
-    text: "Classificação automática de feedbacks por tema, sentimento e nível de urgência com geração de resumos executivos acionáveis.",
-    stack: ["Prompt Engineering", "Análise de CX", "NLP"],
-    href: repoUrl("Extraindo-Insights-do-Feedback-de-Clientes-Banc-rios"),
-  },
-  {
-    slug: "dio-educador-financeiro-ia-Santander-bootcamp",
-    title: "Educador Financeiro Inteligente",
-    category: "IA & Automação",
-    text: "Assistente conversacional para planejamento orçamentário universitário, rateio de despesas e simulação de metas de poupança.",
-    stack: ["Prompt Engineering", "Educação Financeira"],
-    href: repoUrl("dio-educador-financeiro-ia-Santander-bootcamp"),
-  },
-  {
-    slug: "Ia-generativa-video",
-    title: "Avatar CGI com IA Generativa",
-    category: "IA & Automação",
-    text: "Produção de vídeo sintético hiper-realista integrando geração de imagem por difusão, roteirização e sincronia labial.",
-    stack: ["IA Generativa de Imagem", "Lip-sync", "Multimodal"],
-    href: repoUrl("Ia-generativa-video"),
-  },
-  {
-    slug: "ERP-Sistema-Gestao-BlogRichard",
-    title: "Sistema de Gestão ERP",
-    category: "Dados & Dashboards",
-    text: "Dashboard de KPIs em tempo real, controle de acessos por perfil (RBAC) e pipeline de validação e sanitização de dados. Repositório com documentação do case; o código-fonte é mantido em repositório privado.",
-    stack: ["PHP (MVC)", "MySQL", "RBAC", "Dashboard"],
-    href: repoUrl("ERP-Sistema-Gestao-BlogRichard"),
-  },
-  {
-    slug: "finance-ai-dashboard",
-    title: "Finance.AI Dashboard",
-    category: "Dados & Dashboards",
-    text: "Protótipo de painel financeiro em Next.js 16 com Server Actions simuladas (latência de 1500 ms) para validar estados de carregamento e bloqueio de cliques duplicados antes da integração com IA.",
-    stack: ["Next.js", "React", "Recharts", "Tailwind CSS"],
-    href: repoUrl("finance-ai-dashboard"),
-  },
-  {
-    slug: "planej-ai",
-    title: "Planej.ai",
-    category: "Front-end",
-    text: "Educador financeiro com IA generativa em React e TypeScript: HOC withAsyncFeedback para estados de carregamento e erro, componentes apresentacionais e camada de serviço preparada para a API do Gemini.",
-    stack: ["React", "TypeScript", "Tailwind v4", "Vite"],
-    href: repoUrl("planej-ai"),
-  },
-  {
-    slug: "Vitrine-atelie",
-    title: "Ateliê da Paula (Vitrine Virtual)",
-    category: "Front-end",
-    text: "Vitrine de produtos artesanais orientada a conversão via WhatsApp, tipagem estrita em TypeScript e gerenciamento com Zustand.",
-    stack: ["React", "TypeScript", "Zustand", "Tailwind CSS"],
-    href: repoUrl("Vitrine-atelie"),
-  },
-  {
-    slug: "portifolio-web",
-    title: "Portfólio Web Moderno",
-    category: "Front-end",
-    text: "Interface moderna e responsiva em React 19, Vite, TypeScript e Tailwind CSS, apresentando os projetos e métricas de engenharia.",
-    stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS"],
-    href: repoUrl("portifolio-web"),
-  },
-  {
-    slug: "hub-eventos",
-    title: "Hub de Eventos",
-    category: "Front-end",
-    text: "Página única de divulgação de eventos locais (Rio Pardo Events) com filtros por dia e categoria, destaque patrocinado e formulário de cadastro de eventos com bloqueio de reenvio por tempo.",
-    stack: ["HTML5", "JavaScript", "Tailwind CSS"],
-    href: repoUrl("hub-eventos"),
-  },
-  {
-    slug: "linktree-playsan",
-    title: "Linktree PlaySan",
-    category: "Front-end",
-    text: "Página estática que centraliza os links oficiais da PlaySan, com contato por WhatsApp e redes sociais.",
-    stack: ["HTML5", "JavaScript", "Tailwind CSS"],
-    href: repoUrl("linktree-playsan"),
-  },
-  {
-    slug: "PlaySan-Sistemas",
-    title: "PlaySan Sistemas",
-    category: "Front-end",
-    text: "Site institucional e comercial da PlaySan: apresenta sites de vendas, loja automatizada e sistema de estoque e caixa, com calculadora de retorno, contato por WhatsApp e SEO técnico (sitemap.xml e .htaccess com canonicalização HTTPS).",
-    stack: ["HTML5", "JavaScript", "Tailwind CSS", "SEO técnico"],
-    href: repoUrl("PlaySan-Sistemas"),
-  },
-  {
-    slug: "projetofinal-DIO-ransonware",
-    title: "Simulação de Ransomware Educacional",
-    category: "Segurança",
-    text: "Implementação controlada de criptografia e chave de descriptografia em Python com AES, demonstrando vulnerabilidades e mitigação.",
-    stack: ["Python", "Criptografia AES", "Cibersegurança"],
-    href: repoUrl("projetofinal-DIO-ransonware"),
-  },
-  {
-    slug: "Phishing-Kali-senhs",
-    title: "Simulação de Engenharia Social",
-    category: "Segurança",
-    text: "Laboratório controlado de conscientização em segurança da informação utilizando ferramentas do Kali Linux para prevenção de fraudes.",
-    stack: ["Kali Linux", "SEToolkit", "Conscientização em Segurança"],
-    href: repoUrl("Phishing-Kali-senhs"),
-  },
-  {
-    slug: "skills-introduction-to-git",
-    title: "Skills Introduction to Git",
-    category: "Front-end",
-    text: "Laboratório prático de versionamento, fluxo de branching, commits semânticos e resolução de conflitos no GitHub.",
-    stack: ["Git", "GitHub Flow", "Markdown"],
-    href: repoUrl("skills-introduction-to-git"),
+    slug: "binarizacao-imagem-opencv",
+    title: "Pré-Processamento de Imagens para Visão Computacional",
+    tag: "Visão Computacional • OpenCV",
+    category: "Dados & ML",
+    problem:
+      "Imagens coloridas com ruído de câmera atrapalham algoritmos de leitura de texto (OCR) e detecção de objetos ao misturar o alvo com o fundo.",
+    solution:
+      "Construí um pipeline em Python com OpenCV e NumPy convertendo fotos para escala de cinza, reduzindo ruído com filtro Gaussiano e aplicando binarização direta e invertida. Automatizei a geração de um mosaico comparativo 2x2 e documentei uma tabela de ajuste do limiar por iluminação.",
+    result:
+      "Pipeline executável após o clone com mosaico comparativo gerado e validado no repositório para referência prática em visão computacional.",
+    stack: ["Python", "OpenCV", "NumPy"],
+    href: repoUrl("binarizacao-imagem-opencv"),
   },
 ];
+
+export const featuredProjects: ProjectCase[] = allProjects.filter(
+  (project) => project.featured
+);
 
 export const education: EducationItem[] = [
   {
@@ -376,19 +306,16 @@ export const certs: string[] = [
   "Bootcamp Santander: Dados com Python e IA — DIO (50h, 2026)",
   "Bootcamp Accenture: Python para Análise e Automação — DIO (55h, 2026)",
   "Bootcamp Afya: Automação de Dados com IA — DIO (51h, 2026)",
-  "Bootcamp Bradesco: GenAI, Dados & Cyber — DIO (52h, 2026)",
   "N8N: Do Zero ao Projeto com IA — UNIP (2026)",
-  "Introdução à Cibersegurança — Cisco Networking Academy (2026)",
-  "Cibersegurança e Criptografia em Python — DIO (2026)",
 ];
 
 export const bootLines: BootLine[] = [
-  { prompt: "$", text: "sessão iniciada: rafael boaro", className: "text-slate-200" },
-  { prompt: "", text: "import pandas, lightgbm, statsmodels, openai", className: "text-slate-500" },
-  { prompt: "", text: "data quality & visão computacional . ativo", className: "text-slate-500" },
-  { prompt: "", text: "hyperspectral ai • ai4sdgs 2026 .... OA 0,824", className: "text-emerald-300" },
-  { prompt: "", text: "cofresmart • 3º lugar hackathon .... em produção", className: "text-sky-300" },
-  { prompt: "", text: "vendas ai • etl & function calling . em produção", className: "text-sky-300" },
-  { prompt: "", text: "harvard cs50 sql ................... certificado", className: "text-indigo-300" },
-  { prompt: "$", text: "pipelines de dados & ia prontos", className: "text-fuchsia-300" },
+  { prompt: "$", text: "portfólio: rafael paolielo boaro", className: "text-slate-200" },
+  { prompt: "", text: "foco: dados, ia aplicada & automação", className: "text-slate-400" },
+  { prompt: "", text: "hyperspectral ai • ai4sdgs 2026 .... 82,4% OA", className: "text-emerald-300" },
+  { prompt: "", text: "cofresmart • 3º lugar hackathon .... demo ao vivo", className: "text-sky-300" },
+  { prompt: "", text: "portal prof. richard • analytics ... em produção", className: "text-emerald-300" },
+  { prompt: "", text: "vendas ai • etl & agente fin ....... demo ao vivo", className: "text-sky-300" },
+  { prompt: "", text: "edge voice hub • meetup #02 ........ em montagem", className: "text-indigo-300" },
+  { prompt: "$", text: "cases visuais prontos para leitura em 10s", className: "text-fuchsia-300" },
 ];

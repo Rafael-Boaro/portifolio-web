@@ -9,33 +9,26 @@ export interface SkillGroup {
   items: string[];
 }
 
-export interface FeaturedProject {
-  slug?: string;
+export type ProjectCategory =
+  | "Todos"
+  | "Dados & ML"
+  | "IA & Agentes"
+  | "Automação & Cloud"
+  | "Dados & Produtos";
+
+export interface ProjectCase {
+  slug: string;
   title: string;
   tag: string;
-  text: string;
+  category: Exclude<ProjectCategory, "Todos">;
+  problem: string;
+  solution: string;
+  result: string;
   stack: string[];
   href: string;
   liveUrl?: string;
-}
-
-export type ProjectCategory =
-  | "Todos"
-  | "Dados & IA"
-  | "IA & Automação"
-  | "Dados & Dashboards"
-  | "Full-stack"
-  | "Front-end"
-  | "Segurança";
-
-export interface ProjectItem {
-  slug: string;
-  title: string;
-  category: ProjectCategory;
-  text: string;
-  stack: string[];
-  href?: string;
-  liveUrl?: string;
+  liveLabel?: string;
+  featured?: boolean;
 }
 
 export interface EducationItem {
