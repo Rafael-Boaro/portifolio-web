@@ -36,7 +36,7 @@ export const Hero: React.FC = () => {
         <div className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
           <Stat
             value={allProjects.length}
-            label="Repositórios documentados"
+            label="Cases de Dados, IA e Automação"
           />
           <div>
             <div className="flex items-center gap-2">
@@ -80,7 +80,7 @@ export const Hero: React.FC = () => {
             transition={{ type: "spring", stiffness: 380, damping: 16 }}
             className="ml-1 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_24px_-6px_rgba(99,102,241,0.75)] transition-shadow hover:shadow-[0_0_34px_-4px_rgba(99,102,241,0.95)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
           >
-            Ver projetos
+            Ver cases
           </motion.a>
           <motion.a
             href="/cv-rafael-boaro.pdf"

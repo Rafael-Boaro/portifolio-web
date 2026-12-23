@@ -24,7 +24,7 @@ export const BootPanel: React.FC = () => {
             <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
           </div>
-          <span className="font-mono text-xs text-slate-400">bash • pipeline.py</span>
+          <span className="font-mono text-xs text-slate-400">resumo • dados &amp; ia</span>
           <span className="font-mono text-[10px] text-emerald-400">ativo</span>
         </div>
 
