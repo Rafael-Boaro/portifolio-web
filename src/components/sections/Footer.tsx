@@ -5,20 +5,20 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative z-10 border-t border-white/10 px-6 py-10 text-center">
-      <p className="text-slate-400">
+    <footer className="border-t border-[#E5DDD0] bg-[#F5EFE3]/60 px-6 py-12 text-center">
+      <p className="font-display text-lg text-[#2B2620]">
         Vamos conversar sobre dados, IA ou automação?
       </p>
-      <div className="mt-2 inline-flex items-center gap-2">
+      <div className="mt-3 inline-flex items-center gap-2.5">
         <a
           href="mailto:rafaelboaro7@gmail.com"
-          className="bg-gradient-to-r from-sky-300 to-fuchsia-300 bg-clip-text font-mono text-transparent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="font-mono text-sm font-medium text-[#8A6A2F] underline-offset-4 transition-colors duration-200 hover:text-[#2B2620] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
         >
           rafaelboaro7@gmail.com
         </a>
         <CopyEmailButton email="rafaelboaro7@gmail.com" />
       </div>
-      <p className="mt-6 text-xs text-slate-600">
+      <p className="mt-7 text-xs text-[#786F65]">
         © {CURRENT_YEAR} Rafael Paolielo Boaro
       </p>
     </footer>

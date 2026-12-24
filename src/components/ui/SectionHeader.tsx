@@ -6,11 +6,11 @@ interface SectionHeaderProps {
 }
 
 const headerVariants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 14 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -21,13 +21,21 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({ title }) => {
       whileInView="show"
       viewport={{ once: true, amount: 0.3 }}
       variants={headerVariants}
-      className="mb-10 flex items-center gap-3"
+      className="mb-12"
     >
-      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-br from-sky-400 to-fuchsia-500 shadow-[0_0_10px_2px_rgba(129,140,248,0.5)]" />
-      <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-50 sm:text-[1.75rem]">
-        {title}
-      </h2>
-      <span className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
+      <div className="flex items-center gap-4">
+        <span
+          className="h-px w-8 shrink-0 bg-[#B08D4C]"
+          aria-hidden="true"
+        />
+        <h2 className="font-display text-2xl font-medium tracking-tight text-[#2B2620] sm:text-3xl">
+          {title}
+        </h2>
+        <span
+          className="h-px flex-1 bg-[#B08D4C]/35"
+          aria-hidden="true"
+        />
+      </div>
     </motion.div>
   );
 };

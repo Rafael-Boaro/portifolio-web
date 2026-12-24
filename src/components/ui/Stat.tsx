@@ -18,11 +18,13 @@ export const Stat: React.FC<StatProps> = ({
 
   return (
     <div>
-      <p className="bg-gradient-to-r from-sky-300 via-indigo-300 to-fuchsia-300 bg-clip-text font-display text-2xl font-semibold text-transparent sm:text-3xl">
+      <p className="font-display text-3xl font-medium tracking-tight text-[#2B2620] sm:text-4xl">
         {display}
         {suffix}
       </p>
-      <p className="mt-1 max-w-[18ch] text-xs leading-snug text-slate-400">{label}</p>
+      <p className="mt-1 max-w-[18ch] text-xs leading-snug text-[#5C544B]">
+        {label}
+      </p>
     </div>
   );
 };

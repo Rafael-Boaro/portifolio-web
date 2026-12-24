@@ -6,19 +6,20 @@ interface BadgeProps {
 }
 
 const badgeVariants = {
-  hidden: { opacity: 0, y: 14 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35 } },
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
 export const Badge: React.FC<BadgeProps> = ({ children }) => {
   return (
     <motion.span
       variants={badgeVariants}
-      whileHover={{ scale: 1.06, y: -2 }}
-      transition={{ type: "spring", stiffness: 380, damping: 16 }}
-      className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-slate-300 backdrop-blur-sm transition-colors hover:border-sky-400/60 hover:text-sky-200 hover:shadow-[0_0_18px_-2px_rgba(56,189,248,0.5)]"
+      className="inline-flex items-center gap-2 rounded-lg border border-[#E5DDD0] bg-[#FFFDF9] px-3 py-1.5 text-xs font-medium text-[#4A433B] transition-colors duration-200 hover:border-[#B08D4C] hover:text-[#2B2620]"
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-sky-400 to-fuchsia-400" />
+      <span
+        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B08D4C]/70"
+        aria-hidden="true"
+      />
       {children}
     </motion.span>
   );

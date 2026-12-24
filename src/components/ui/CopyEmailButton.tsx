@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { Copy, Check } from "lucide-react";
 
 interface CopyEmailButtonProps {
@@ -20,19 +19,18 @@ export const CopyEmailButton: React.FC<CopyEmailButtonProps> = ({ email }) => {
   };
 
   return (
-    <motion.button
+    <button
       type="button"
       onClick={handleCopy}
-      whileTap={{ scale: 0.9 }}
       aria-label="Copiar email para a área de transferência"
       title="Copiar email"
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-400 transition-colors hover:border-sky-400/50 hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DDD0] bg-[#FFFDF9] text-[#5C544B] transition-colors duration-200 hover:border-[#B08D4C] hover:text-[#8A6A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
     >
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+        <Check className="h-3.5 w-3.5 text-[#8A6A2F]" aria-hidden="true" />
       ) : (
         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
       )}
-    </motion.button>
+    </button>
   );
 };

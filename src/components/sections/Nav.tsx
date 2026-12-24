@@ -28,36 +28,37 @@ export const Nav: React.FC = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-slate-950/40 backdrop-blur-2xl">
+    <header className="sticky top-0 z-30 border-b border-[#E5DDD0] bg-[#FAF6EF]">
       <nav
         aria-label="Navegação principal"
-        className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5"
+        className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
       >
         <a
           href="#topo"
-          className="flex items-center gap-2 font-mono text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="flex items-center gap-2.5 font-display text-lg font-medium tracking-tight text-[#2B2620] transition-colors duration-200 hover:text-[#8A6A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
         >
-          <span className="h-2 w-2 rounded-full bg-gradient-to-br from-sky-400 to-fuchsia-500 shadow-[0_0_10px_2px_rgba(56,189,248,0.55)]" />
-          <span className="bg-gradient-to-r from-sky-300 to-fuchsia-300 bg-clip-text text-transparent">
-            rafael@boaro:~$
-          </span>
+          <span
+            className="h-2 w-2 rounded-full bg-[#B08D4C]"
+            aria-hidden="true"
+          />
+          <span>Rafael Boaro</span>
         </a>
 
-        <ul className="hidden gap-6 text-sm md:flex">
+        <ul className="hidden gap-7 text-sm md:flex">
           {NAV_LINKS.map(({ id, label }) => (
             <li key={id}>
               <a
                 href={`#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className={`relative pb-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${
+                className={`relative pb-1 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] ${
                   active === id
-                    ? "text-sky-300"
-                    : "text-slate-400 hover:text-slate-100"
+                    ? "font-medium text-[#2B2620]"
+                    : "text-[#5C544B] hover:text-[#2B2620]"
                 }`}
               >
                 {label}
                 {active === id && (
-                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-gradient-to-r from-sky-400 to-fuchsia-400 shadow-[0_0_10px_1px_rgba(56,189,248,0.6)]" />
+                  <span className="absolute inset-x-0 -bottom-1 h-[2px] bg-[#B08D4C]" />
                 )}
               </a>
             </li>
@@ -69,14 +70,14 @@ export const Nav: React.FC = () => {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
-          className="rounded-lg p-2 text-slate-400 hover:text-slate-100 md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="rounded-lg p-2 text-[#5C544B] transition-colors duration-200 hover:bg-[#F4EDE1] hover:text-[#2B2620] md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
         >
           <svg
             viewBox="0 0 24 24"
             className="h-5 w-5"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.75"
             aria-hidden="true"
           >
             {open ? (
@@ -89,15 +90,17 @@ export const Nav: React.FC = () => {
       </nav>
 
       {open && (
-        <div className="border-t border-white/10 bg-slate-950/95 px-6 py-4 md:hidden">
+        <div className="border-t border-[#E5DDD0] bg-[#FFFDF9] px-6 py-4 md:hidden">
           <ul className="flex flex-col gap-3 text-sm">
             {NAV_LINKS.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   onClick={() => setOpen(false)}
-                  className={`block py-1 ${
-                    active === id ? "text-sky-300" : "text-slate-400"
+                  className={`block py-1 transition-colors ${
+                    active === id
+                      ? "font-medium text-[#8A6A2F]"
+                      : "text-[#5C544B] hover:text-[#2B2620]"
                   }`}
                 >
                   {label}
@@ -109,7 +112,7 @@ export const Nav: React.FC = () => {
       )}
 
       <div
-        className="h-0.5 bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 shadow-[0_0_12px_1px_rgba(129,140,248,0.7)] transition-all duration-150"
+        className="h-[2px] bg-[#B08D4C] transition-all duration-200"
         style={{ width: `${progress}%` }}
         aria-hidden="true"
       />
