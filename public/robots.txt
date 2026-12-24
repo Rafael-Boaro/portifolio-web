@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portifolio-web-kohl-seven.vercel.app/sitemap.xml

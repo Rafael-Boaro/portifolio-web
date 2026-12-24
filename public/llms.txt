@@ -1,0 +1,31 @@
+# Rafael Paolielo Boaro
+
+> Engenheiro de Dados Júnior | Dados, IA & Automação | Python & SQL. Estudante de Análise e Desenvolvimento de Sistemas na FATEC Mococa (previsão: dez/2028) e Estagiário de Qualidade de Dados e IA na Stringhini Varejo Inteligente (remoto, desde jul/2026), atuando em Data Quality e Visão Computacional. Baseado em São José do Rio Pardo, SP, Brasil.
+
+## Seções do Portfólio
+
+- [Início](https://portifolio-web-kohl-seven.vercel.app/#topo): apresentação, posicionamento e download do currículo.
+- [Competências](https://portifolio-web-kohl-seven.vercel.app/#competencias): Python, SQL, FastAPI, ETL/ELT, modelagem relacional, Data Quality, LightGBM, PyTorch, TensorFlow, LLMs/RAG, Function Calling determinístico, AWS Step Functions, n8n, Docker e Pytest.
+- [Experiência](https://portifolio-web-kohl-seven.vercel.app/#experiencia): Estagiário de Dados e IA na Stringhini Varejo Inteligente (Data Quality, Golden Evaluation Sets e Visão Computacional).
+- [Projetos em Destaque](https://portifolio-web-kohl-seven.vercel.app/#destaques): principais cases com demos ao vivo e resultados mensuráveis.
+- [Todos os Cases](https://portifolio-web-kohl-seven.vercel.app/#cases): catálogo filtrável de projetos em Dados & ML, IA & Agentes, Automação & Cloud e Dados & Produtos.
+- [Formação e Certificações](https://portifolio-web-kohl-seven.vercel.app/#formacao): FATEC Mococa (ADS), ETEC (Informática para Internet) e certificações (Harvard CS50 SQL, AWS/DIO, Santander, Accenture, Afya e n8n).
+
+## Projetos Principais
+
+- [Hyperspectral Crop Monitoring AI](https://github.com/Rafael-Boaro/hyperspectral-crop-monitoring-ai): líder técnico da equipe Código R no AI4SDGs 2026; pipeline modular em Python (CPU) para classificação agrícola com imagens hiperespectrais (245 features, validação espacial em blocos 16x16 e LightGBM), elevando acurácia no Indian Pines de 59,7% para 82,4% (Macro-F1 0,790, Kappa 0,798).
+- [CofreSmart — Previsão de Demanda e Estoque Inteligente](https://github.com/Rafael-Boaro/cofre-estoque-inteligente): 3º lugar na Trilha Einsan Tech (Hackathon Connect 7.0); pipeline em 6 camadas para previsão de demanda, ponto de pedido (95% de nível de serviço), controle FEFO, anomalias e assistente determinístico, com 40 testes automatizados. Demo ao vivo: https://cofre-estoque-inteligente-7uvxcnxc5dhfyr29ifx9vg.streamlit.app/
+- [Portal Prof. Richard](https://github.com/Rafael-Boaro/portal-prof-richard): sistema em produção (PHP 8.2, MySQL, React, TypeScript, Docker) com analytics sem cookies em conformidade com a LGPD e assistente validado em 57 cenários reais (98,2% de acerto, 0 itens inventados). Site em produção: https://profrichard.com.br/
+- [Vendas AI](https://github.com/Rafael-Boaro/vendas-ai): pipeline ETL em Python/Pandas tolerante a encodings e moedas (BRL/USD) com relatório de Data Quality, dashboard Plotly e agente financeiro Fin com Function Calling determinístico. Demo ao vivo: https://vendas-ai-bjr7gzhrrkdjsbd6ve6qth.streamlit.app/
+- [Edge Voice Hub](https://github.com/Rafael-Boaro/edge-voice-hub): assistente de voz físico 100% offline em desenvolvimento (ESP32-S3, MicroPython, FastAPI, SQLite, Ollama, Faster-Whisper), em preparação para o Meetup AI Agents Hub Brasil #02 (27/01/2027).
+- [Harvard CS50 SQL — ERP Relacional](https://github.com/Rafael-Boaro/harvard-cs50-sql): 100% das 20 entregas aprovadas com certificado oficial da Universidade de Harvard (SQLite, MySQL, modelagem relacional e índices B-Tree).
+- [Ecossistema de 7 Agentes de IA](https://github.com/Rafael-Boaro/agentes): 7 agentes declarativos especializados (dados, revisão de código, governança Git, full stack, front-end, UI e mentoria) com separação de permissões.
+- [Orquestração Serverless com AWS Step Functions](https://github.com/Rafael-Boaro/DIO-step-functions): fluxo serverless em ASL (JSON) validado nos 3 cenários operacionais de pedidos.
+
+## Currículo e Contato
+
+- Portfólio: https://portifolio-web-kohl-seven.vercel.app/
+- Currículo (PDF): https://portifolio-web-kohl-seven.vercel.app/cv-rafael-boaro.pdf
+- GitHub: https://github.com/Rafael-Boaro
+- LinkedIn: https://www.linkedin.com/in/rafael-boaro--
+- E-mail: rafaelboaro7@gmail.com
