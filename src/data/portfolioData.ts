@@ -108,9 +108,9 @@ export const allProjects: ProjectCase[] = [
     category: "Dados & ML",
     featured: true,
     problem:
-      "Identificar tipos de plantação em imagens hiperespectrais com centenas de faixas de luz é complexo e gera métricas enganosas quando pixels vizinhos se misturam entre treino e teste.",
+      "Imagens de satélite captam centenas de faixas de luz diferentes, o que torna difícil identificar cada tipo de plantação sem confundir áreas vizinhas e gerar resultados enganosos.",
     solution:
-      "Como Líder Técnico e Engenheiro de Dados/IA da equipe Código R, criei um pipeline em Python (Pandas, PyArrow/Parquet, Rasterio, Scikit-Learn e LightGBM) que limpa cubos hiperespectrais e gera 245 variáveis. Apliquei validação por blocos geográficos 16x16 para avaliar o modelo de forma honesta rodando 100% em CPU.",
+      "Como líder técnico da equipe Código R, criei um programa que limpa essas imagens de satélite e extrai 245 características de cada área para reconhecer o tipo de plantação. Separei o mapa em blocos geográficos independentes para testar o sistema de forma justa, rodando tudo em um computador comum.",
     result:
       "Elevou a acurácia global na base de referência Indian Pines de 59,7% para 82,4% (Macro-F1 de 0,502 para 0,790 e Kappa 0,798), rodando o pipeline completo em 42,5 segundos em CPU.",
     stack: ["Python", "PyArrow/Parquet", "Rasterio", "LightGBM", "Scikit-Learn"],
@@ -123,9 +123,9 @@ export const allProjects: ProjectCase[] = [
     category: "Dados & ML",
     featured: true,
     problem:
-      "Cofres refrigerados de medicamentos de alto custo registram cada retirada, mas esses dados ficam parados sem prever demanda, controlar validade nem orientar quando e quanto comprar.",
+      "Cofres refrigerados de remédios caros registram cada retirada, mas esses dados ficam parados — sem avisar quando um remédio vai vencer, quando comprar mais ou quanto pedir.",
     solution:
-      "Como Líder Técnico e desenvolvedor principal, construí um sistema em 6 camadas (Python, Pandas, Statsmodels, Plotly, Streamlit, SQLite e Pytest) com previsão de consumo, ponto de pedido (95% de nível de serviço), controle de validade FEFO e detecção de anomalias. Integrei um assistente de IA ancorado em cálculos prontos em Python para responder ao gestor sem inventar números.",
+      "Como líder técnico, criei um painel que prevê o consumo de cada remédio, avisa a hora certa de repor o estoque (com 95% de segurança contra falta), prioriza os lotes que vencem primeiro e alerta sobre retiradas fora do padrão. Também incluí um assistente que responde dúvidas do gestor usando apenas contas prontas, evitando números inventados.",
     result:
       "3º lugar na Trilha Einsan Tech no Hackathon Connect 7.0 (14º geral entre 76 participantes, nota média 8,5/10), com 40 testes automatizados e painel ao vivo usando dados simulados no formato do hardware.",
     stack: ["Python", "Pandas", "Statsmodels", "Streamlit", "SQLite", "Pytest"],
@@ -140,9 +140,9 @@ export const allProjects: ProjectCase[] = [
     category: "Dados & Produtos",
     featured: true,
     problem:
-      "Um professor precisava reenviar listas de exercícios manualmente por WhatsApp e não tinha visibilidade real de quais livros ou materiais geravam mais interesse e cliques para compra.",
+      "Um professor mandava listas de exercícios uma a uma pelo WhatsApp e não sabia quais livros os alunos mais procuravam.",
     solution:
-      "Reestruturei o portal de ponta a ponta (PHP 8.2, React, TypeScript, MySQL com 18 migrações e Docker), criando um painel de analytics próprio sem cookies (LGPD) com funil de interesse e conversão por livro e loja. Também implementei um assistente de busca determinístico ligado ao catálogo do banco, com custo zero de API externa e sem risco de inventar itens ou preços.",
+      "Refiz o site dele do zero, com um painel que mostra o que os alunos mais clicam, respeitando a privacidade, e um assistente que encontra o livro certo sem inventar preço nem título.",
     result:
       "Em produção atendendo o Prof. Richard e seus alunos; assistente validado em 57 cenários reais com 98,2% de acerto (56/57), tempo médio de 1,4 ms e 0 itens inventados.",
     stack: ["MySQL", "Analytics LGPD", "PHP 8.2", "React", "TypeScript", "Docker"],
@@ -157,9 +157,9 @@ export const allProjects: ProjectCase[] = [
     category: "IA & Agentes",
     featured: true,
     problem:
-      "Planilhas comerciais chegam com acentos quebrados, separadores variados, moedas misturadas (real e dólar) e duplicatas, atrasando relatórios e gerando risco de erro ao consultar LLMs.",
+      "Planilhas de vendas costumam chegar bagunçadas, com acentos quebrados, linhas repetidas e valores em real e dólar misturados — atrasando relatórios e causando erros nas contas.",
     solution:
-      "Desenvolvi a aplicação completa em Python (Pandas, OpenPyXL, Plotly, Streamlit e SDKs OpenAI/Anthropic), automatizando a limpeza de CSV/Excel com relatório de qualidade de dados e painel executivo. Criei o agente financeiro Fin usando funções determinísticas fechadas sobre os cálculos reais, evitando alucinações numéricas e suportando vários provedores de IA.",
+      "Criei um sistema que recebe planilhas bagunçadas, limpa e padroniza tudo automaticamente e gera um relatório claro de vendas. Também adicionei o assistente financeiro Fin, que responde perguntas sobre o faturamento usando apenas os cálculos reais da planilha, sem risco de inventar valores.",
     result:
       "Aplicação publicada online para demonstração interativa com upload de planilhas reais e duas bases de vendas de exemplo.",
     stack: ["Python", "Pandas", "Streamlit", "Plotly", "Function Calling"],
@@ -173,9 +173,9 @@ export const allProjects: ProjectCase[] = [
     tag: "Certificado Harvard • Modelagem & SQL",
     category: "Dados & Produtos",
     problem:
-      "Bancos de dados mal modelados causam cadastros duplicados, perda de histórico de preços e consultas lentas conforme o volume de pedidos cresce.",
+      "Cadastros mal organizados em sistemas de vendas geram clientes duplicados, apagam o histórico de preços antigos e deixam a busca de pedidos cada vez mais lenta.",
     solution:
-      "Concluí individualmente os 20 conjuntos práticos do CS50 SQL de Harvard e projetei o banco relacional de um ERP de varejo usando SQLite, MySQL e Python. Estruturei tabelas normalizadas, regras de integridade, visões consolidadas de faturamento e índices para acelerar buscas por cliente e pedido.",
+      "Concluí os 20 desafios práticos do curso de bancos de dados de Harvard e projetei o banco de dados de uma loja de varejo. Organizei os cadastros para evitar repetições, guardar o histórico real de cada venda e deixar as consultas de clientes e faturamento muito mais rápidas.",
     result:
       "100% das 20 entregas aprovadas com certificado oficial da Universidade de Harvard e apresentação em vídeo publicada.",
     stack: ["SQL", "SQLite", "MySQL", "Modelagem ER", "Índices B-Tree"],
@@ -189,9 +189,9 @@ export const allProjects: ProjectCase[] = [
     tag: "Em desenvolvimento • Meetup AI Agents Hub #02 (27/01/2027)",
     category: "IA & Agentes",
     problem:
-      "Assistentes de voz comuns dependem da nuvem, enviam dados sensíveis de saúde e finanças para terceiros e param de funcionar quando a internet cai.",
+      "Assistentes de voz comuns dependem da internet, enviam conversas particulares de saúde e finanças para servidores externos e param de funcionar se a conexão cair.",
     solution:
-      "Idealizei e documentei um assistente físico de voz offline em ESP32-S3 N16R8 com display TFT IPS 1,3\" ST7789 conectado a servidor local Python (FastAPI, SQLite, Pydantic, Faster-Whisper, Llama 3.2/Ollama e Piper TTS). Defini o contrato JSON, funções determinísticas sem SQL de LLM, guardrail de saúde e modo autônomo com fila offline.",
+      "Projetei um assistente físico de voz com telinha própria que funciona 100% dentro de casa, sem precisar de internet nem enviar dados para fora. Defini regras de segurança para assuntos de saúde e um modo que guarda os pedidos mesmo quando o servidor local está desligado.",
     result:
       "Em preparação para apresentação no Meetup AI Agents Hub Brasil #02 (online, 27/01/2027 às 19h); arquitetura e pinagem publicadas, com placa principal e peças da Shopee recebidas e testes de firmware/PSRAM pendentes.",
     stack: ["FastAPI", "SQLite", "Ollama", "Faster-Whisper", "ESP32-S3", "MicroPython"],
@@ -203,9 +203,9 @@ export const allProjects: ProjectCase[] = [
     tag: "Uso diário real • Multi-Agentes",
     category: "Automação & Cloud",
     problem:
-      "Usar IA no dia a dia de engenharia sem regras fixas produz entregas inconsistentes, revisões rasas e risco de alterar arquivos fora do escopo.",
+      "Usar inteligência artificial no dia a dia de trabalho sem regras claras gera entregas irregulares, revisões superficiais e risco de alterar arquivos que não deveriam ser tocados.",
     solution:
-      "Projetei e mantive 7 agentes declarativos em Markdown/YAML no Google Antigravity, separando especialidades de Dados/Python, Revisão de Código, Governança Git, Full Stack, Front-end, UX e Mentoria. Apliquei menor privilégio de ferramentas para impedir execução indevida de comandos por agentes consultivos.",
+      "Organizei 7 assistentes especializados — cada um focado em uma tarefa, como dados, revisão de código, visual e documentação — com permissões separadas para que assistentes de consulta nunca alterem ou apaguem arquivos por engano.",
     result:
       "Em uso diário ativo no ambiente de desenvolvimento para padronizar documentação, revisão técnica e versionamento dos projetos do portfólio.",
     stack: ["Agentes de IA", "Automação", "Prompt Engineering", "Git/GitHub"],
@@ -217,9 +217,9 @@ export const allProjects: ProjectCase[] = [
     tag: "Machine Learning • Métricas do Zero",
     category: "Dados & ML",
     problem:
-      "Avaliar um modelo de Machine Learning apenas pela acurácia geral esconde erros críticos por categoria, como excesso de falsos positivos.",
+      "Medir um sistema de reconhecimento automático olhando apenas a nota geral de acertos esconde erros graves em casos específicos, como alarmes falsos frequentes.",
     solution:
-      "Implementei individualmente em Python (TensorFlow/Keras, NumPy, Pandas e Seaborn) as cinco principais métricas de classificação do zero, sem delegar a bibliotecas prontas. Treinei uma rede neural convolucional (CNN) no MNIST e analisei o desempenho por dígito com matriz de confusão visual.",
+      "Construí do zero, sem atalhos prontos, cinco formas diferentes de medir acertos e erros de um sistema inteligente. Treinei um reconhecedor de números escritos à mão e mapeei em detalhe onde cada confusão acontecia.",
     result:
       "99,10% de acurácia de validação após 5 épocas, F-Score mínimo de 0,9848 entre os 10 dígitos e diagnóstico detalhado dos falsos positivos por classe.",
     stack: ["Python", "TensorFlow/Keras", "NumPy", "Pandas", "Seaborn"],
@@ -231,9 +231,9 @@ export const allProjects: ProjectCase[] = [
     tag: "Deep Learning • Treino em CPU",
     category: "Dados & ML",
     problem:
-      "Automatizar a leitura de dígitos manuscritos exige dominar todo o ciclo de treinamento de redes neurais sem depender de abstrações caixa-preta.",
+      "Ensinar um computador a ler números escritos à mão exige entender cada etapa do aprendizado do sistema, em vez de apenas apertar um botão sem saber como ele decide.",
     solution:
-      "Construí e treinei individualmente uma rede neural MLP do zero em Python com PyTorch, Torchvision, NumPy e Matplotlib sobre 60.000 imagens do MNIST. Implementei carregamento por lotes, retropropagação, controle de memória na inferência e acompanhamento da queda de erro por época.",
+      "Montei e treinei do zero um reconhecedor de números manuscritos usando 60.000 exemplos, controlando o uso de memória do computador e acompanhando a redução dos erros a cada rodada de treino.",
     result:
       "95,57% de acurácia em 10.000 imagens de teste (9.557 acertos), com perda caindo de 1,1980 para 0,1501 em 2,38 minutos de treino em CPU.",
     stack: ["Python", "PyTorch", "Torchvision", "NumPy"],
@@ -245,9 +245,9 @@ export const allProjects: ProjectCase[] = [
     tag: "Bootcamp Afya/DIO • Dados & ML",
     category: "Dados & ML",
     problem:
-      "Pipelines iniciais de dados sofrem com cargas duplicadas, detecção de fraudes enviesada por classes muito desbalanceadas e respostas genéricas de LLMs sem contexto.",
+      "Sistemas iniciais de análise costumam carregar dados repetidos, falham ao achar fraudes raras no meio de milhares de registros normais e geram respostas soltas quando usam IA sem regras.",
     solution:
-      "Desenvolvi quatro módulos progressivos em Python (SQLite, Pandas, Scikit-Learn, SMOTE e Google Gemini), indo de carga ETL idempotente até detecção de anomalias com Random Forest. Apliquei balanceamento SMOTE apenas nos dados de treino (10.000 amostras sintéticas, 2% de anomalias) para evitar vazamento e conectei um assistente ancorado em regras fixas.",
+      "Criei quatro ferramentas práticas: um carregador que evita duplicar dados, um detector de casos suspeitos treinado com cuidado para lidar com eventos raros (10.000 exemplos, 2% de casos fora do padrão) e um assistente guiado por regras fixas.",
     result:
       "Quatro scripts funcionais entregues no bootcamp com relatório visual gerado no módulo ETL e validação didática em base sintética balanceada.",
     stack: ["Python", "SQLite", "Pandas", "Scikit-Learn", "SMOTE", "Gemini API"],
@@ -259,9 +259,9 @@ export const allProjects: ProjectCase[] = [
     tag: "AWS • Automação Serverless",
     category: "Automação & Cloud",
     problem:
-      "Concentrar validações, tratamento de falhas, preparo e notificações de um pedido em um único código dificulta auditoria e atrasa tarefas independentes.",
+      "Juntar validação de endereço, checagem de estoque, preparo e aviso ao cliente num único processo embolado dificulta descobrir onde um pedido travou e atrasa etapas que poderiam rodar juntas.",
     solution:
-      "Modelei individualmente uma máquina de estados declarativa em AWS Step Functions usando Amazon States Language (JSON) para um desafio prático da DIO. Estruturei desvios imediatos de falha para endereço inválido ou item indisponível e execução simultânea do preparo e da notificação ao cliente.",
+      "Desenhei um fluxo automático na nuvem que separa cada passo do pedido: se o endereço estiver errado ou faltar produto, ele interrompe na hora; se estiver tudo certo, o preparo e o aviso ao cliente acontecem ao mesmo tempo.",
     result:
       "Workflow serverless validado nos 3 cenários operacionais (entrega concluída, endereço inválido e item indisponível) com estados simulados no console da AWS.",
     stack: ["AWS Step Functions", "ASL (JSON)", "Serverless"],
@@ -273,9 +273,9 @@ export const allProjects: ProjectCase[] = [
     tag: "Visão Computacional • OpenCV",
     category: "Dados & ML",
     problem:
-      "Imagens coloridas com ruído de câmera atrapalham algoritmos de leitura de texto (OCR) e detecção de objetos ao misturar o alvo com o fundo.",
+      "Fotos tiradas com câmera comum têm sombras, cores e ruídos que confundem programas feitos para ler textos ou identificar objetos na imagem.",
     solution:
-      "Construí um pipeline em Python com OpenCV e NumPy convertendo fotos para escala de cinza, reduzindo ruído com filtro Gaussiano e aplicando binarização direta e invertida. Automatizei a geração de um mosaico comparativo 2x2 e documentei uma tabela de ajuste do limiar por iluminação.",
+      "Criei um preparador automático de imagens que limpa o ruído visual e separa o objeto principal do fundo em preto e branco, gerando uma grade comparativa para facilitar o ajuste conforme a luz do ambiente.",
     result:
       "Pipeline executável após o clone com mosaico comparativo gerado e validado no repositório para referência prática em visão computacional.",
     stack: ["Python", "OpenCV", "NumPy"],
@@ -310,12 +310,9 @@ export const certs: string[] = [
 ];
 
 export const bootLines: BootLine[] = [
-  { prompt: "$", text: "portfólio: rafael paolielo boaro", className: "text-slate-200" },
-  { prompt: "", text: "foco: dados, ia aplicada & automação", className: "text-slate-400" },
-  { prompt: "", text: "hyperspectral ai • ai4sdgs 2026 .... 82,4% OA", className: "text-emerald-300" },
-  { prompt: "", text: "cofresmart • 3º lugar hackathon .... demo ao vivo", className: "text-sky-300" },
-  { prompt: "", text: "portal prof. richard • analytics ... em produção", className: "text-emerald-300" },
-  { prompt: "", text: "vendas ai • etl & agente fin ....... demo ao vivo", className: "text-sky-300" },
-  { prompt: "", text: "edge voice hub • meetup #02 ........ em montagem", className: "text-indigo-300" },
-  { prompt: "$", text: "cases visuais prontos para leitura em 10s", className: "text-fuchsia-300" },
+  { prompt: "01", text: "Monitoramento agrícola por satélite — 82,4% de acurácia", className: "text-[#2B2620]" },
+  { prompt: "02", text: "CofreSmart — 3º lugar no Hackathon Connect 7.0", className: "text-[#2B2620]" },
+  { prompt: "03", text: "Portal Prof. Richard — em produção (98,2% em 57 cenários)", className: "text-[#2B2620]" },
+  { prompt: "04", text: "Vendas AI — planilhas limpas e analista financeiro ao vivo", className: "text-[#2B2620]" },
+  { prompt: "05", text: "Harvard CS50 SQL — 100% das 20 entregas aprovadas", className: "text-[#5C544B]" },
 ];
