@@ -1,4 +1,5 @@
 import React from "react";
+import { MotionConfig } from "framer-motion";
 import { BackToTop } from "./components/ui/BackToTop";
 import { Nav } from "./components/sections/Nav";
 import { Hero } from "./components/sections/Hero";
@@ -11,19 +12,21 @@ import { Footer } from "./components/sections/Footer";
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#FAF6EF] text-[#2B2620] antialiased selection:bg-[#E9DEC9] selection:text-[#2B2620]">
-      <Nav />
-      <main>
-        <Hero />
-        <Skills />
-        <Experience />
-        <Featured />
-        <AllProjects />
-        <Education />
-      </main>
-      <Footer />
-      <BackToTop />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen overflow-x-clip bg-[#FAF6EF] text-[#2B2620] antialiased selection:bg-[#E9DEC9] selection:text-[#2B2620]">
+        <Nav />
+        <main>
+          <Hero />
+          <Skills />
+          <Experience />
+          <Featured />
+          <AllProjects />
+          <Education />
+        </main>
+        <Footer />
+        <BackToTop />
+      </div>
+    </MotionConfig>
   );
 };
 

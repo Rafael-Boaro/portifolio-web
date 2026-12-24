@@ -39,8 +39,51 @@ body {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Navbar fixa — quase transparente no topo; vidro creme leve ao rolar */
+.nav-glass-top {
+  background-color: rgba(250, 246, 239, 0.04);
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.nav-glass-scrolled {
+  /* Fallback quase sólido para navegadores sem suporte a backdrop-filter */
+  background-color: rgba(250, 246, 239, 0.92);
+  border-bottom-color: var(--border-sand);
+  box-shadow: 0 4px 20px -12px rgba(43, 38, 32, 0.12);
+}
+
+.nav-glass-drawer {
+  /* Fallback quase sólido para menu mobile aberto */
+  background-color: rgba(250, 246, 239, 0.94);
+  border-bottom-color: var(--border-sand);
+  box-shadow: 0 12px 28px -14px rgba(43, 38, 32, 0.16);
+}
+
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  .nav-glass-scrolled {
+    background-color: rgba(250, 246, 239, 0.74);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .nav-glass-drawer {
+    background-color: rgba(250, 246, 239, 0.86);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

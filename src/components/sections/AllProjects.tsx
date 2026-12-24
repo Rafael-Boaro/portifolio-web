@@ -36,14 +36,14 @@ export const AllProjects: React.FC = () => {
           (ordenados do mais forte primeiro)
         </p>
 
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
           {categories.map((category) => (
             <button
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
               aria-pressed={activeCategory === category}
-              className={`relative pb-2 font-mono text-xs transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] ${
+              className={`relative min-h-[36px] pb-1 font-mono text-xs transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] ${
                 activeCategory === category
                   ? "font-medium text-[#2B2620]"
                   : "text-[#635A50] hover:text-[#2B2620]"
@@ -53,7 +53,7 @@ export const AllProjects: React.FC = () => {
               {activeCategory === category && (
                 <motion.span
                   layoutId="category-underline"
-                  className="absolute inset-x-0 -bottom-px h-[2px] bg-[#B08D4C]"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#B08D4C]"
                 />
               )}
             </button>
@@ -76,13 +76,13 @@ export const AllProjects: React.FC = () => {
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-medium text-[#635A50]">
+                <span className="font-mono text-xs font-medium text-[#635A50]">
                   <span className="text-[#7A5B22]">
                     #{String(index + 1).padStart(2, "0")}
                   </span>{" "}
                   • {project.category}
                 </span>
-                <span className="rounded-md border border-[#E5DDD0] bg-[#F5EFE3] px-2.5 py-0.5 font-mono text-[10px] text-[#524A42]">
+                <span className="rounded-md border border-[#E5DDD0] bg-[#F5EFE3] px-2.5 py-0.5 font-mono text-xs text-[#524A42]">
                   {project.tag}
                 </span>
               </div>
@@ -91,11 +91,11 @@ export const AllProjects: React.FC = () => {
                 {project.title}
               </h3>
 
-              <dl className="mt-4 space-y-3 text-xs leading-relaxed sm:text-sm">
+              <dl className="mt-4 space-y-3 text-sm leading-relaxed">
                 <div>
-                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#524A42]">
+                  <dt className="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-[#524A42]">
                     <Target
-                      className="h-3 w-3 text-[#9C7A3B]"
+                      className="h-3.5 w-3.5 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>Problema:</span>
@@ -104,9 +104,9 @@ export const AllProjects: React.FC = () => {
                 </div>
 
                 <div>
-                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#524A42]">
+                  <dt className="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-[#524A42]">
                     <Layers
-                      className="h-3 w-3 text-[#9C7A3B]"
+                      className="h-3.5 w-3.5 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>O que eu fiz:</span>
@@ -115,9 +115,9 @@ export const AllProjects: React.FC = () => {
                 </div>
 
                 <div className="rounded-lg border border-[#E3D7C3] border-l-2 border-l-[#B08D4C] bg-[#F5EFE3] px-3.5 py-2.5">
-                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#7A5B22]">
+                  <dt className="inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-[#7A5B22]">
                     <TrendingUp
-                      className="h-3 w-3 text-[#9C7A3B]"
+                      className="h-3.5 w-3.5 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>Resultado:</span>
@@ -132,7 +132,7 @@ export const AllProjects: React.FC = () => {
                 {project.stack.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-[#E5DDD0] bg-[#FAF6EF] px-2 py-0.5 font-mono text-[11px] text-[#524A42]"
+                    className="rounded-md border border-[#E5DDD0] bg-[#FAF6EF] px-2.5 py-0.5 font-mono text-xs text-[#524A42]"
                   >
                     {item}
                   </span>
@@ -145,7 +145,7 @@ export const AllProjects: React.FC = () => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2B2620] underline-offset-4 transition-colors duration-200 hover:text-[#7A5B22] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] sm:text-sm"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#2B2620] underline-offset-4 transition-colors duration-200 hover:text-[#7A5B22] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
                   >
                     <ExternalLink
                       className="h-3.5 w-3.5 text-[#9C7A3B]"
@@ -158,9 +158,9 @@ export const AllProjects: React.FC = () => {
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#524A42] transition-colors duration-200 hover:text-[#7A5B22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] sm:text-sm"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-[#524A42] transition-colors duration-200 hover:text-[#7A5B22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
                 >
-                  <SocialIcon name="github" className="h-3.5 w-3.5" />
+                  <SocialIcon name="github" className="h-4 w-4" />
                   <span>Repositório</span>
                 </a>
               </div>
