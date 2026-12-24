@@ -22,7 +22,7 @@ export const Stat: React.FC<StatProps> = ({
         {display}
         {suffix}
       </p>
-      <p className="mt-1 max-w-[18ch] text-xs leading-snug text-[#5C544B]">
+      <p className="mt-1 max-w-[18ch] text-xs leading-snug text-[#524A42]">
         {label}
       </p>
     </div>

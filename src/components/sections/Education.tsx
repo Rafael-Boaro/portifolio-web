@@ -39,13 +39,13 @@ export const Education: React.FC = () => {
                 variants={itemVariant}
                 className="rounded-xl border border-[#E5DDD0] bg-[#FFFDF9] p-5 shadow-[0_1px_8px_-3px_rgba(43,38,32,0.05)] transition-colors duration-200 hover:border-[#B08D4C]"
               >
-                <p className="font-mono text-xs font-medium text-[#8A6A2F]">
+                <p className="font-mono text-xs font-medium text-[#7A5B22]">
                   {item.period}
                 </p>
                 <h4 className="mt-1.5 font-display text-lg font-medium text-[#2B2620]">
                   {item.title}
                 </h4>
-                <p className="mt-1 text-sm text-[#5C544B]">{item.school}</p>
+                <p className="mt-1 text-sm text-[#524A42]">{item.school}</p>
               </motion.article>
             ))}
 
@@ -53,10 +53,10 @@ export const Education: React.FC = () => {
               variants={itemVariant}
               className="rounded-xl border border-[#E5DDD0] bg-[#FFFDF9] p-5 shadow-[0_1px_8px_-3px_rgba(43,38,32,0.05)] transition-colors duration-200 hover:border-[#B08D4C]"
             >
-              <p className="font-mono text-xs font-medium text-[#8A6A2F]">
+              <p className="font-mono text-xs font-medium text-[#7A5B22]">
                 Idiomas
               </p>
-              <p className="mt-1.5 text-sm text-[#4A433B]">
+              <p className="mt-1.5 text-sm text-[#524A42]">
                 <strong className="font-medium text-[#2B2620]">Inglês:</strong>{" "}
                 Intermediário Técnico{" "}
                 <span className="mx-2 text-[#B08D4C]">|</span>
@@ -76,10 +76,13 @@ export const Education: React.FC = () => {
               href={CERTIFICATIONS_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#8A6A2F] transition-colors duration-200 hover:text-[#2B2620] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#524A42] transition-colors duration-200 hover:text-[#7A5B22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
             >
               <span>Ver credenciais</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <ExternalLink
+                className="h-3.5 w-3.5 text-[#9C7A3B]"
+                aria-hidden="true"
+              />
             </a>
           </div>
           <motion.ul
@@ -99,7 +102,7 @@ export const Education: React.FC = () => {
                   className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B08D4C]"
                   aria-hidden="true"
                 />
-                <span className="text-sm leading-relaxed text-[#4A433B]">
+                <span className="text-sm leading-relaxed text-[#524A42]">
                   {cert}
                 </span>
               </motion.li>

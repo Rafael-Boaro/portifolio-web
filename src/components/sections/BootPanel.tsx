@@ -5,13 +5,13 @@ export const BootPanel: React.FC = () => {
   return (
     <aside
       aria-label="Resumo rápido de resultados"
-      className="w-full max-w-md rounded-xl border border-[#E5DDD0] border-t-2 border-t-[#B08D4C] bg-[#FFFDF9] p-6 shadow-[0_2px_16px_-6px_rgba(43,38,32,0.08)]"
+      className="w-full max-w-md rounded-xl border border-[#E5DDD0] border-t-2 border-t-[#B08D4C] bg-[#FFFDF9] p-6 shadow-[0_2px_16px_-6px_rgba(43,38,32,0.07)]"
     >
       <div className="flex items-center justify-between border-b border-[#EFE8DC] pb-3.5">
-        <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-[#8A6A2F]">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-[#524A42]">
           Destaques em números
         </span>
-        <span className="text-xs text-[#786F65]">Leitura em 10s</span>
+        <span className="text-xs text-[#635A50]">Leitura em 10s</span>
       </div>
 
       <ol className="mt-4 divide-y divide-[#EFE8DC]">
@@ -20,7 +20,7 @@ export const BootPanel: React.FC = () => {
             key={line.text}
             className="flex items-baseline gap-3 py-2.5 first:pt-0 last:pb-0"
           >
-            <span className="font-mono text-[11px] font-medium text-[#8A6A2F]">
+            <span className="font-mono text-[11px] font-medium text-[#7A5B22]">
               {line.prompt}
             </span>
             <span className={`text-sm leading-snug ${line.className}`}>

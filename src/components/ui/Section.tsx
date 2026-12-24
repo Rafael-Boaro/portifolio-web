@@ -17,7 +17,7 @@ export const Section: React.FC<SectionProps> = ({
   return (
     <section
       id={id}
-      className={`mx-auto max-w-5xl px-6 py-20 sm:py-24 scroll-mt-20 ${className}`}
+      className={`mx-auto max-w-5xl px-6 py-20 sm:py-28 scroll-mt-20 ${className}`}
     >
       <SectionHeader title={title} />
       {children}

@@ -31,7 +31,7 @@ export const AllProjects: React.FC = () => {
   return (
     <Section id="cases" title="Todos os cases de Dados, IA e Automação">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DDD0] pb-4">
-        <p className="font-mono text-xs text-[#786F65]">
+        <p className="font-mono text-xs text-[#635A50]">
           Exibindo {visibleProjects.length} de {allProjects.length} cases
           (ordenados do mais forte primeiro)
         </p>
@@ -46,7 +46,7 @@ export const AllProjects: React.FC = () => {
               className={`relative pb-2 font-mono text-xs transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] ${
                 activeCategory === category
                   ? "font-medium text-[#2B2620]"
-                  : "text-[#786F65] hover:text-[#2B2620]"
+                  : "text-[#635A50] hover:text-[#2B2620]"
               }`}
             >
               {category}
@@ -72,14 +72,17 @@ export const AllProjects: React.FC = () => {
           <motion.article
             key={project.slug}
             variants={cardFade}
-            className="flex flex-col justify-between rounded-xl border border-[#E5DDD0] bg-[#FFFDF9] p-6 shadow-[0_1px_10px_-4px_rgba(43,38,32,0.06)] transition-colors duration-200 hover:border-[#B08D4C]"
+            className="flex flex-col justify-between rounded-xl border border-[#E5DDD0] bg-[#FFFDF9] p-6 shadow-[0_1px_10px_-4px_rgba(43,38,32,0.05)] transition-colors duration-200 hover:border-[#B08D4C]"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-medium text-[#8A6A2F]">
-                  #{String(index + 1).padStart(2, "0")} • {project.category}
+                <span className="font-mono text-[11px] font-medium text-[#635A50]">
+                  <span className="text-[#7A5B22]">
+                    #{String(index + 1).padStart(2, "0")}
+                  </span>{" "}
+                  • {project.category}
                 </span>
-                <span className="rounded-md border border-[#E5DDD0] bg-[#F4EDE1] px-2.5 py-0.5 font-mono text-[10px] text-[#5C544B]">
+                <span className="rounded-md border border-[#E5DDD0] bg-[#F5EFE3] px-2.5 py-0.5 font-mono text-[10px] text-[#524A42]">
                   {project.tag}
                 </span>
               </div>
@@ -90,9 +93,9 @@ export const AllProjects: React.FC = () => {
 
               <dl className="mt-4 space-y-3 text-xs leading-relaxed sm:text-sm">
                 <div>
-                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#8A6A2F]">
+                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#524A42]">
                     <Target
-                      className="h-3 w-3 text-[#B08D4C]"
+                      className="h-3 w-3 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>Problema:</span>
@@ -101,20 +104,20 @@ export const AllProjects: React.FC = () => {
                 </div>
 
                 <div>
-                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#8A6A2F]">
+                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#524A42]">
                     <Layers
-                      className="h-3 w-3 text-[#B08D4C]"
+                      className="h-3 w-3 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>O que eu fiz:</span>
                   </dt>{" "}
-                  <dd className="inline text-[#4A433B]">{project.solution}</dd>
+                  <dd className="inline text-[#524A42]">{project.solution}</dd>
                 </div>
 
                 <div className="rounded-lg border border-[#E3D7C3] border-l-2 border-l-[#B08D4C] bg-[#F5EFE3] px-3.5 py-2.5">
-                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#8A6A2F]">
+                  <dt className="inline-flex items-center gap-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#7A5B22]">
                     <TrendingUp
-                      className="h-3 w-3 text-[#B08D4C]"
+                      className="h-3 w-3 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>Resultado:</span>
@@ -129,7 +132,7 @@ export const AllProjects: React.FC = () => {
                 {project.stack.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-[#E5DDD0] bg-[#FAF6EF] px-2 py-0.5 font-mono text-[11px] text-[#5C544B]"
+                    className="rounded-md border border-[#E5DDD0] bg-[#FAF6EF] px-2 py-0.5 font-mono text-[11px] text-[#524A42]"
                   >
                     {item}
                   </span>
@@ -142,9 +145,12 @@ export const AllProjects: React.FC = () => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8A6A2F] transition-colors duration-200 hover:text-[#2B2620] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] sm:text-sm"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2B2620] underline-offset-4 transition-colors duration-200 hover:text-[#7A5B22] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] sm:text-sm"
                   >
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ExternalLink
+                      className="h-3.5 w-3.5 text-[#9C7A3B]"
+                      aria-hidden="true"
+                    />
                     <span>{project.liveLabel ?? "Ver ao vivo"}</span>
                   </a>
                 )}
@@ -152,7 +158,7 @@ export const AllProjects: React.FC = () => {
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C544B] transition-colors duration-200 hover:text-[#8A6A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] sm:text-sm"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#524A42] transition-colors duration-200 hover:text-[#7A5B22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] sm:text-sm"
                 >
                   <SocialIcon name="github" className="h-3.5 w-3.5" />
                   <span>Repositório</span>

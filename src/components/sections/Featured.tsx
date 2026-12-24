@@ -22,7 +22,7 @@ const cardVariant = {
 export const Featured: React.FC = () => {
   return (
     <Section id="destaques" title="Cases em destaque">
-      <p className="-mt-6 mb-8 max-w-2xl text-sm leading-relaxed text-[#5C544B] sm:text-base">
+      <p className="-mt-6 mb-8 max-w-2xl text-sm leading-relaxed text-[#524A42] sm:text-base">
         Os projetos mais fortes em Dados, IA e Automação — explicados de forma
         direta, com o problema real, o que foi entregue e o resultado medido.
       </p>
@@ -38,10 +38,10 @@ export const Featured: React.FC = () => {
           <motion.article
             key={project.slug}
             variants={cardVariant}
-            className="flex flex-col justify-between rounded-xl border border-[#E5DDD0] bg-[#FFFDF9] p-6 shadow-[0_2px_14px_-6px_rgba(43,38,32,0.07)] transition-colors duration-200 hover:border-[#B08D4C] sm:p-7"
+            className="flex flex-col justify-between rounded-xl border border-[#E5DDD0] bg-[#FFFDF9] p-6 shadow-[0_2px_14px_-6px_rgba(43,38,32,0.06)] transition-colors duration-200 hover:border-[#B08D4C] sm:p-7"
           >
             <div>
-              <p className="font-mono text-xs font-medium text-[#8A6A2F]">
+              <p className="font-mono text-xs font-medium text-[#635A50]">
                 {project.tag}
               </p>
               <h3 className="mt-2 font-display text-xl font-medium leading-snug text-[#2B2620] sm:text-2xl">
@@ -50,9 +50,9 @@ export const Featured: React.FC = () => {
 
               <dl className="mt-5 space-y-4 text-sm leading-relaxed">
                 <div>
-                  <dt className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#8A6A2F]">
+                  <dt className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#524A42]">
                     <Target
-                      className="h-3.5 w-3.5 text-[#B08D4C]"
+                      className="h-3.5 w-3.5 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>Problema</span>
@@ -61,20 +61,20 @@ export const Featured: React.FC = () => {
                 </div>
 
                 <div>
-                  <dt className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#8A6A2F]">
+                  <dt className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#524A42]">
                     <Layers
-                      className="h-3.5 w-3.5 text-[#B08D4C]"
+                      className="h-3.5 w-3.5 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>O que eu fiz</span>
                   </dt>
-                  <dd className="mt-1 text-[#4A433B]">{project.solution}</dd>
+                  <dd className="mt-1 text-[#524A42]">{project.solution}</dd>
                 </div>
 
                 <div className="rounded-lg border border-[#E3D7C3] border-l-2 border-l-[#B08D4C] bg-[#F5EFE3] px-4 py-3">
-                  <dt className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#8A6A2F]">
+                  <dt className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#7A5B22]">
                     <TrendingUp
-                      className="h-3.5 w-3.5 text-[#B08D4C]"
+                      className="h-3.5 w-3.5 text-[#9C7A3B]"
                       aria-hidden="true"
                     />
                     <span>Resultado</span>
@@ -89,7 +89,7 @@ export const Featured: React.FC = () => {
                 {project.stack.map((item) => (
                   <span
                     key={item}
-                    className="rounded-md border border-[#E5DDD0] bg-[#FAF6EF] px-2.5 py-0.5 font-mono text-[11px] text-[#5C544B]"
+                    className="rounded-md border border-[#E5DDD0] bg-[#FAF6EF] px-2.5 py-0.5 font-mono text-[11px] text-[#524A42]"
                   >
                     {item}
                   </span>
@@ -112,7 +112,7 @@ export const Featured: React.FC = () => {
                   href={project.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#5C544B] transition-colors duration-200 hover:text-[#8A6A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#524A42] transition-colors duration-200 hover:text-[#7A5B22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
                 >
                   <SocialIcon name="github" className="h-4 w-4" />
                   <span>Repositório</span>

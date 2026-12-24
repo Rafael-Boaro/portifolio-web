@@ -14,12 +14,8 @@ export const Badge: React.FC<BadgeProps> = ({ children }) => {
   return (
     <motion.span
       variants={badgeVariants}
-      className="inline-flex items-center gap-2 rounded-lg border border-[#E5DDD0] bg-[#FFFDF9] px-3 py-1.5 text-xs font-medium text-[#4A433B] transition-colors duration-200 hover:border-[#B08D4C] hover:text-[#2B2620]"
+      className="inline-flex items-center rounded-lg border border-[#E5DDD0] bg-[#FAF6EF] px-3 py-1.5 text-xs font-medium text-[#524A42] transition-colors duration-200 hover:border-[#B08D4C] hover:text-[#2B2620]"
     >
-      <span
-        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B08D4C]/70"
-        aria-hidden="true"
-      />
       {children}
     </motion.span>
   );

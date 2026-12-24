@@ -24,10 +24,10 @@ export const CopyEmailButton: React.FC<CopyEmailButtonProps> = ({ email }) => {
       onClick={handleCopy}
       aria-label="Copiar email para a área de transferência"
       title="Copiar email"
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5DDD0] bg-[#FFFDF9] text-[#5C544B] transition-colors duration-200 hover:border-[#B08D4C] hover:text-[#8A6A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
+      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D4C6B0] bg-[#FFFDF9] text-[#524A42] transition-colors duration-200 hover:border-[#B08D4C] hover:text-[#7A5B22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
     >
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-[#8A6A2F]" aria-hidden="true" />
+        <Check className="h-3.5 w-3.5 text-[#7A5B22]" aria-hidden="true" />
       ) : (
         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
       )}

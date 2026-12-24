@@ -28,7 +28,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({ title }) => {
           className="h-px w-8 shrink-0 bg-[#B08D4C]"
           aria-hidden="true"
         />
-        <h2 className="font-display text-2xl font-medium tracking-tight text-[#2B2620] sm:text-3xl">
+        <h2 className="font-display text-2xl font-medium tracking-tight text-[#2B2620] sm:text-[2rem]">
           {title}
         </h2>
         <span

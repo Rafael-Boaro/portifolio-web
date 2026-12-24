@@ -35,7 +35,7 @@ export const Nav: React.FC = () => {
       >
         <a
           href="#topo"
-          className="flex items-center gap-2.5 font-display text-lg font-medium tracking-tight text-[#2B2620] transition-colors duration-200 hover:text-[#8A6A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
+          className="flex items-center gap-2.5 font-display text-lg font-medium tracking-tight text-[#2B2620] transition-colors duration-200 hover:text-[#7A5B22] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
         >
           <span
             className="h-2 w-2 rounded-full bg-[#B08D4C]"
@@ -53,7 +53,7 @@ export const Nav: React.FC = () => {
                 className={`relative pb-1 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C] ${
                   active === id
                     ? "font-medium text-[#2B2620]"
-                    : "text-[#5C544B] hover:text-[#2B2620]"
+                    : "text-[#524A42] hover:text-[#2B2620]"
                 }`}
               >
                 {label}
@@ -70,7 +70,7 @@ export const Nav: React.FC = () => {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
-          className="rounded-lg p-2 text-[#5C544B] transition-colors duration-200 hover:bg-[#F4EDE1] hover:text-[#2B2620] md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
+          className="rounded-lg p-2 text-[#524A42] transition-colors duration-200 hover:bg-[#F5EFE3] hover:text-[#2B2620] md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4C]"
         >
           <svg
             viewBox="0 0 24 24"
@@ -99,8 +99,8 @@ export const Nav: React.FC = () => {
                   onClick={() => setOpen(false)}
                   className={`block py-1 transition-colors ${
                     active === id
-                      ? "font-medium text-[#8A6A2F]"
-                      : "text-[#5C544B] hover:text-[#2B2620]"
+                      ? "font-medium text-[#7A5B22]"
+                      : "text-[#524A42] hover:text-[#2B2620]"
                   }`}
                 >
                   {label}

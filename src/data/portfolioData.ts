@@ -314,5 +314,5 @@ export const bootLines: BootLine[] = [
   { prompt: "02", text: "CofreSmart — 3º lugar no Hackathon Connect 7.0", className: "text-[#2B2620]" },
   { prompt: "03", text: "Portal Prof. Richard — em produção (98,2% em 57 cenários)", className: "text-[#2B2620]" },
   { prompt: "04", text: "Vendas AI — planilhas limpas e analista financeiro ao vivo", className: "text-[#2B2620]" },
-  { prompt: "05", text: "Harvard CS50 SQL — 100% das 20 entregas aprovadas", className: "text-[#5C544B]" },
+  { prompt: "05", text: "Harvard CS50 SQL — 100% das 20 entregas aprovadas", className: "text-[#524A42]" },
 ];
