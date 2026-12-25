@@ -1,6 +1,6 @@
 # Portfólio Profissional - Rafael Paolielo Boaro
 
-Aplicação web responsiva em React, TypeScript e Tailwind CSS que centraliza a apresentação de projetos, experiência, formação e habilidades técnicas nas áreas de Engenharia de Dados, Inteligência Artificial Aplicada e Desenvolvimento de Software.
+Aplicação web responsiva em React, TypeScript e Tailwind CSS que centraliza a apresentação de projetos, experiência, formação e habilidades técnicas nas áreas de Engenharia de Dados, Inteligência Artificial Aplicada e Automação.
 
 **Site publicado:** [portifolio-web-kohl-seven.vercel.app](https://portifolio-web-kohl-seven.vercel.app/)
 
